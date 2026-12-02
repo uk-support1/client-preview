@@ -267,9 +267,11 @@ a { color: inherit; text-decoration: none; }
 .car-hero__name { position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(18px, 4vw, 48px); z-index: 2; }
 .car-hero__name small { font-family: var(--serif-en); letter-spacing: .5em; color: var(--gold); font-size: .78rem; }
 .car-hero__name h3 { margin: 6px 0 0; font-family: var(--serif-en); font-weight: 500; font-size: clamp(2rem, 6vw, 4.8rem); letter-spacing: .08em; line-height: 1; }
-.car-hero--open { aspect-ratio: 16 / 10; }
-.car-hero--open img { object-position: 50% 20%; }
-@media (max-width: 700px) { .car-hero { aspect-ratio: 4 / 3; } }
+.car-hero--open { aspect-ratio: 16 / 9; }
+.car-hero--open .car-hero__shade { background: linear-gradient(0deg, rgba(18,18,21,.95) 0%, transparent 38%); }
+.car-hero--open img { inset: 0; height: 100%; object-position: 50% 50%; filter: brightness(.9) contrast(1.08) saturate(.9); }
+@media (max-width: 700px) { .car-hero { aspect-ratio: 4 / 3; } } 
+@media (max-width: 700px) { .car-hero--open { aspect-ratio: 16 / 10; } .car-hero--open img { object-position: 30% 50%; } }
 
 .specs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: clamp(48px, 7vw, 90px); }
 .spec { padding: 34px 24px; border-right: 1px solid var(--line); }
