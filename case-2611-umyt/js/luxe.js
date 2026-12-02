@@ -3,8 +3,8 @@
    ★ 連絡先は CONFIG を書き換えるだけでサイト全体に反映されます
    ========================================================= */
 const CONFIG = {
-  phoneDisplay: "090-XXXX-XXXX",
-  phoneTel: "+8190XXXXXXXX",
+  phoneDisplay: "090-7292-9975",
+  phoneTel: "+819072929975",
   lineId: "@xxxxxxx",          // LINE公式アカウントID。使わない場合は ""
   email: "info@example.com",
 };
