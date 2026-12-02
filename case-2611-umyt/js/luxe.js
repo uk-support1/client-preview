@@ -190,3 +190,12 @@ const CONFIG = {
     });
   });
 })();
+
+/* ---------- プラン詳細ページから来たとき、備考にプラン名を入れる ---------- */
+(function () {
+  const PLAN_NAMES = { arrival: "到着日の寄り道プラン", shitamachi: "東京下町めぐり 貸切プラン", departure: "帰国日の観光＆空港送迎プラン" };
+  let plan = "";
+  try { plan = new URLSearchParams(location.search).get("plan") || ""; } catch (e) {}
+  const note = document.getElementById("f-note");
+  if (note && PLAN_NAMES[plan] && !note.value) note.value = "ご希望のプラン：" + PLAN_NAMES[plan] + "\n";
+})();
