@@ -70,17 +70,18 @@ a { color: inherit; text-decoration: none; }
 .opening__panel--bottom { bottom: 0; }
 .opening__inner { position: relative; z-index: 2; text-align: center; transition: opacity .6s ease, transform 1.2s var(--ease-io); }
 .opening__andon {
-  width: 46px; height: 22px; margin: 0 auto 28px; border-radius: 10px 10px 3px 3px;
-  background: #2a2410; box-shadow: none; opacity: 0;
-  animation: andonOn 1.4s .3s forwards;
+  position: relative; width: min(360px, 64vw); height: 2px; margin: 0 auto 30px; overflow: hidden; opacity: 0;
+  animation: fade .4s .2s forwards;
 }
-@keyframes andonOn {
-  0% { opacity: 0; background: #2a2410; box-shadow: none; }
-  30% { opacity: 1; background: #3a3214; }
-  38% { background: var(--andon); box-shadow: 0 0 30px 6px rgba(255, 204, 51, .55), 0 0 90px 20px rgba(255, 204, 51, .2); }
-  44% { background: #3a3214; box-shadow: none; }
-  56%, 100% { opacity: 1; background: var(--andon); box-shadow: 0 0 30px 6px rgba(255, 204, 51, .55), 0 0 120px 30px rgba(255, 204, 51, .18); }
+/* 光の筋が左から右へ一度だけ走る（ヘッドライトが通り過ぎるイメージ） */
+.opening__andon::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(241, 220, 174, .15) 30%, var(--gold-hi) 85%, #fff 100%);
+  box-shadow: 0 0 12px 1px rgba(241, 220, 174, .5);
+  transform: translateX(-110%);
+  animation: streak 1s .3s cubic-bezier(.7, 0, .2, 1) forwards;
 }
+@keyframes streak { 0% { transform: translateX(-110%); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(240%); opacity: 0; } }
 .opening__logo { display: flex; justify-content: center; gap: .06em; font-family: var(--serif-en); font-weight: 500; font-size: clamp(2.6rem, 10vw, 6.4rem); letter-spacing: .18em; line-height: 1; overflow: hidden; padding: .08em .1em; }
 .opening__logo span { display: inline-block; transform: translateY(110%); animation: rise 1.1s var(--ease) forwards; }
 @keyframes rise { to { transform: translateY(0); } }
@@ -254,14 +255,14 @@ a { color: inherit; text-decoration: none; }
 .concept__sign { font-family: var(--serif-ja); letter-spacing: .3em; color: var(--gold); margin-top: 28px; }
 .concept__visual { position: relative; }
 .concept__visual .curtain { aspect-ratio: 4 / 5; }
-.concept__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: brightness(.85) contrast(1.1) saturate(.8); }
+.concept__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 32% 60%; filter: brightness(.85) contrast(1.1) saturate(.8); }
 .concept__visual .tag { position: absolute; left: -22px; bottom: 40px; z-index: 2; background: var(--black); border: 1px solid var(--gold); padding: 16px 22px; font-family: var(--serif-en); letter-spacing: .3em; font-size: .78rem; color: var(--gold-hi); }
 .vertical { position: absolute; right: -14px; top: 0; writing-mode: vertical-rl; font-family: var(--serif-en); letter-spacing: .5em; font-size: .7rem; color: var(--mute); }
 @media (max-width: 900px) { .concept { grid-template-columns: 1fr; } .concept__visual { order: -1; } .concept__visual .curtain { aspect-ratio: 4 / 3; } .vertical { display: none; } .concept__visual .tag { left: 12px; } }
 
 /* ---------- THE CAR ---------- */
 .car-hero { position: relative; aspect-ratio: 21 / 9; overflow: hidden; margin-bottom: clamp(48px, 7vw, 90px); }
-.car-hero img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: 60% 62%; filter: brightness(.78) contrast(1.15) saturate(.8); will-change: transform; }
+.car-hero img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: 50% 62%; filter: brightness(.78) contrast(1.15) saturate(.8); will-change: transform; }
 .car-hero__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(18,18,21,1) 0%, transparent 45%), linear-gradient(90deg, rgba(18,18,21,.75), transparent 60%); }
 .car-hero__name { position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(18px, 4vw, 48px); z-index: 2; }
 .car-hero__name small { font-family: var(--serif-en); letter-spacing: .5em; color: var(--gold); font-size: .78rem; }
@@ -285,6 +286,16 @@ a { color: inherit; text-decoration: none; }
 .detail figcaption b { display: block; font-family: var(--serif-ja); font-weight: 600; font-size: 1.1rem; letter-spacing: .12em; margin: 4px 0 6px; }
 .detail figcaption span { font-size: .82rem; color: #c3bfb6; line-height: 1.8; display: block; }
 @media (max-width: 900px) { .details { grid-template-columns: 1fr; } .detail { aspect-ratio: 16 / 10; } }
+
+/* award (東京タクシーセンター表彰) */
+.award { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); }
+.award__visual { aspect-ratio: 1; overflow: hidden; }
+.award__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: brightness(.92) contrast(1.05) saturate(.9); }
+.award__en { font-family: var(--serif-en); color: var(--gold); letter-spacing: .5em; font-size: .78rem; }
+.award__title { margin: 10px 0 22px; font-family: var(--serif-ja); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: .12em; line-height: 1.6; }
+.award__title .gold-text { font-size: 1.35em; }
+.award__body p { color: #c3bfb6; line-height: 2; font-size: .92rem; }
+@media (max-width: 900px) { .award { grid-template-columns: 1fr; } .award__visual { aspect-ratio: 4 / 3; } }
 
 /* ---------- SERVICE ---------- */
 .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
