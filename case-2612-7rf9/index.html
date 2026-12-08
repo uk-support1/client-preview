@@ -28,7 +28,10 @@
 --line:light-dark(#efe3cc,#3a342e);
 --card:light-dark(#ffffff,#25211d);
 --kari:light-dark(#2f6fd6,#7fa8f0);
---karibg:light-dark(#eef4ff,#1e2a40)}
+--karibg:light-dark(#eef4ff,#1e2a40);
+--tint:30,18,40;--btnsh:#4a0f8f;--emgrad:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f)}
+/* カラー案B：森と陽だまり（緑×からし色）。?c=b または切替ボタンで適用 */
+:root.c-b{--pur:light-dark(#2f6b4f,#8fd1ad);--pink:light-dark(#c98a1e,#f0b44a);--grad:linear-gradient(100deg,#24543d,#3d7f58 55%,#6f9a3a);--sun:light-dark(#f2c14e,#d9a32a);--sunpale:light-dark(#f6f3e4,#23251c);--or:light-dark(#d98a2b,#f0a44a);--line:light-dark(#e6e0cc,#353a30);--tint:20,36,28;--btnsh:#173a29;--emgrad:linear-gradient(100deg,#fff4c9,#f6d77a 50%,#e9b949)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -60,7 +63,7 @@ nav a:hover{background:var(--sunpale)}
 nav a[aria-current=page]{background:var(--sunpale);color:var(--pur);box-shadow:inset 0 -3px 0 var(--sun)}
 nav a.cta{background:var(--grad);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #2b2420;background:#fff;color:#2b2420;font-size:16px;cursor:pointer}
-.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 0 #4a0f8f}
+.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 0 var(--btnsh)}
 .btn:hover{transform:translateY(-1px)}
 :focus-visible{outline:3px solid var(--kari);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -68,6 +71,7 @@ nav a.cta{background:var(--grad);color:#fff}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
 .tbd{color:var(--sub)}
+.cswitch{display:inline-flex;gap:6px;align-items:center;margin-left:12px;white-space:nowrap}.cswitch button{font:700 13px/1 "Noto Sans JP",sans-serif;border:1.5px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}.cswitch button[aria-pressed=true]{background:#fff;color:#2f6fd6}
 .hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#2b2420;color:#fff;isolation:isolate}
 .hero .slides,.hero .slide{position:absolute;inset:0}
 .hero .slide{opacity:0;transition:opacity 1.6s ease}
@@ -75,13 +79,13 @@ nav a.cta{background:var(--grad);color:#fff}
 .hero .slide img{width:100%;height:100%;object-fit:cover;transform-origin:70% 55%;transform:scale(1.02)}
 .hero .slide.on img{animation:kb 8s linear forwards}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
-.hero .veil{position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);background:linear-gradient(90deg,rgba(30,18,40,.62),rgba(30,18,40,.38) 38%,rgba(30,18,40,0) 62%);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 30%,transparent 62%)}
-.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,18,40,.35),transparent 55%)}
+.hero .veil{position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);background:linear-gradient(90deg,rgba(var(--tint),.62),rgba(var(--tint),.38) 38%,rgba(var(--tint),0) 62%);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 30%,transparent 62%)}
+.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(var(--tint),.35),transparent 55%)}
 .hero .copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,20px);max-width:720px}
 .hero .eyebrow{font:700 13px/1.4 "Shippori Mincho B1",serif;letter-spacing:.32em;opacity:.92;margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .hero .eyebrow::before{content:"";width:36px;height:2px;background:var(--grad)}
 .hero h1 span{display:block;white-space:nowrap}.hero h1{max-width:none;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:1.18;letter-spacing:.06em;margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:var(--emgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .en{font:italic 500 clamp(22px,2.4vw,30px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;opacity:.95;margin-bottom:22px}
 .hero .lead{font-family:"Shippori Mincho B1",serif;font-size:17px;font-weight:600;line-height:1.95;max-width:30em;margin-bottom:26px;opacity:.95}
 .hero .open{align-self:flex-start}
@@ -94,7 +98,7 @@ nav a.cta{background:var(--grad);color:#fff}
 .hero .in-anim>*{opacity:0;transform:translateY(14px);animation:up .9s ease forwards}
 .hero .in-anim>*:nth-child(2){animation-delay:.15s}.hero .in-anim>*:nth-child(3){animation-delay:.3s}.hero .in-anim>*:nth-child(4){animation-delay:.45s}.hero .in-anim>*:nth-child(5){animation-delay:.6s}.hero .in-anim>*:nth-child(6){animation-delay:.75s}
 @keyframes up{to{opacity:1;transform:none}}
-@media(max-width:860px){.hero{height:min(90svh,780px);min-height:600px}.hero .slide img{object-position:70% 30%;transform-origin:70% 30%}.hero .veil{background:linear-gradient(0deg,rgba(30,18,40,.72),rgba(30,18,40,.45) 45%,rgba(30,18,40,0) 70%);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 72%);mask-image:linear-gradient(0deg,#000 40%,transparent 72%)}.hero .shade{background:linear-gradient(0deg,rgba(30,18,40,.4),transparent 60%)}.hero .copy{justify-content:flex-end;padding:0 max(5vw,18px) 64px;max-width:none}.hero .eyebrow{letter-spacing:.16em;font-size:12px;margin-bottom:12px}.hero .en{margin-bottom:14px}.hero .lead{font-size:15px;line-height:1.85;margin-bottom:20px}.hero .dots{bottom:24px;left:max(5vw,18px)}}
+@media(max-width:860px){.hero{height:min(90svh,780px);min-height:600px}.hero .slide img{object-position:70% 30%;transform-origin:70% 30%}.hero .veil{background:linear-gradient(0deg,rgba(var(--tint),.72),rgba(var(--tint),.45) 45%,rgba(var(--tint),0) 70%);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 72%);mask-image:linear-gradient(0deg,#000 40%,transparent 72%)}.hero .shade{background:linear-gradient(0deg,rgba(var(--tint),.4),transparent 60%)}.hero .copy{justify-content:flex-end;padding:0 max(5vw,18px) 64px;max-width:none}.hero .eyebrow{letter-spacing:.16em;font-size:12px;margin-bottom:12px}.hero .en{margin-bottom:14px}.hero .lead{font-size:15px;line-height:1.85;margin-bottom:20px}.hero .dots{bottom:24px;left:max(5vw,18px)}}
 @media(prefers-reduced-motion:reduce){.hero .slide.on img,.hero .dots i.on::after,.hero .in-anim>*{animation:none;opacity:1;transform:none}.hero .slide{transition:none}}
 .cap{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#5b5260;font-size:12px;border-radius:999px;padding:3px 10px}
 .imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
@@ -158,9 +162,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 @media(prefers-reduced-motion:no-preference){.lamp{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}}
 @media(max-width:600px){body{font-size:16px}nav{margin-left:0}nav a{padding:8px 10px;font-size:14px}.steps li{grid-template-columns:46px minmax(0,1fr);gap:12px}.num{width:42px;height:42px;font-size:18px}dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:10px}}
 </style>
+<script>{const q=new URLSearchParams(location.search).get('c');if(q=='b')document.documentElement.classList.add('c-b')}</script>
 </head>
 <body>
-<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。</div>
+<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。<span class="cswitch" role="group" aria-label="カラー案の切り替え">カラー案：<button type="button" data-c="a">A 紫</button><button type="button" data-c="b">B 緑</button></span></div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
 <nav id="nav" aria-label="メインメニュー">
@@ -320,6 +325,11 @@ document.getElementById('again').addEventListener('click',()=>{sent.classList.re
 dots.innerHTML=ss.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');const ds=[...dots.children];let i=0;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(ss.length>1)setInterval(()=>{const n=(i+1)%ss.length;ss[n].classList.add('on');ds[n].classList.add('on');const p=i;setTimeout(()=>{ss[p].classList.remove('on')},1600);ds[p].classList.remove('on');i=n;},rm?9000:7000);}
+</script>
+<script>
+{const r=document.documentElement;const bs=[...document.querySelectorAll('.cswitch button')];
+const set=c=>{r.classList.toggle('c-b',c==='b');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const u=new URL(location.href);c==='b'?u.searchParams.set('c','b'):u.searchParams.delete('c');history.replaceState(null,'',u)};
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));set(r.classList.contains('c-b')?'b':'a');}
 </script>
 </body>
 </html>
