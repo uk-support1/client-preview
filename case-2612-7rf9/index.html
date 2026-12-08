@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>寄り道 初期デザイン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday, warm and lively: a place to stop by on life's way (寄り道)
+   IDEA a hand-painted shop sign and the little path that leads to it
+   PICTURE a full-width photo (AI image, labelled as such until real photos arrive) with the logo card over it
+   COLOUR client asked for yellow/orange, pop and lively; the logo brings a purple-to-pink gradient: yellow fields, orange support, logo gradient for actions and quotes; dashed blue only for 仮 marks
+   TYPE Zen Kaku Gothic New (clean, upright, lets the brush-style logo lead) + Noto Sans JP at 17px for readers in their 20s to 70s
+   LAYOUT laptop: scene full-bleed with the title in its quiet top-left; phone: title, scene, buttons stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d1a17);
+--ink:light-dark(#2b2420,#f3ece2);
+--sub:light-dark(#6b6058,#b9ad9f);
+--sun:light-dark(#ffd23f,#e0a816);
+--or:light-dark(#ff8a1f,#ff9a3c);
+--sunpale:light-dark(#fff8e6,#2a251c);
+--tom:light-dark(#e8541a,#ff7a3d);
+--pur:light-dark(#6a1bd1,#b98cff);
+--pink:light-dark(#e3127a,#ff5fa8);
+--grad:linear-gradient(100deg,#6a1bd1,#b01fb8 50%,#e3127a);
+--line:light-dark(#efe3cc,#3a342e);
+--card:light-dark(#ffffff,#25211d);
+--kari:light-dark(#2f6fd6,#7fa8f0);
+--karibg:light-dark(#eef4ff,#1e2a40)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.02em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.3;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.4;margin:0 0 .6em;font-weight:900}
+h2::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--grad);margin-right:.35em;vertical-align:.08em;box-shadow:.7em -.35em 0 -.12em var(--or)}
+h3{font-size:20px;line-height:1.5;margin:0 0 .4em;font-weight:700}
+p{margin:0 0 1em;max-width:38em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.pale{background:var(--sunpale)}
+.notice{background:var(--kari);color:#fff;font-size:14px;line-height:1.6;padding:8px max(5vw,16px);text-align:center}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid transparent;border-image:var(--grad) 1}
+.hd{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;font-weight:900}
+.logo img{height:72px;width:auto;display:block}
+.logocard{background:#fff;border-radius:24px;padding:14px 18px;box-shadow:0 6px 0 rgba(43,36,32,.12);display:block;width:fit-content;margin:0 0 16px;max-width:min(420px,100%)}
+.logocard img{display:block;width:100%;height:auto}
+.logo small{font:500 12px/1.3 "Noto Sans JP",sans-serif;color:var(--sub);display:block;letter-spacing:0}
+.mark{width:42px;height:42px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none;border:2px dashed var(--kari)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--sunpale)}
+nav a[aria-current=page]{background:var(--sunpale);color:var(--pur);box-shadow:inset 0 -3px 0 var(--sun)}
+nav a.cta{background:var(--grad);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #2b2420;background:#fff;color:#2b2420;font-size:16px;cursor:pointer}
+.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 0 #4a0f8f}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--kari);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.kari{display:inline-block;font:700 12px/1 "Noto Sans JP",sans-serif;color:var(--kari);border:1.5px dashed var(--kari);background:var(--karibg);padding:4px 7px;border-radius:6px;vertical-align:middle;margin-left:6px;white-space:nowrap;letter-spacing:0}
+.kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
+.kbox b{color:var(--kari)}
+.tbd{color:var(--sub)}
+.hero{position:relative;background:var(--bg)}
+.hero .photo{position:relative;height:clamp(360px,48vw,600px);background:linear-gradient(135deg,#ffe9a8,#ffc58a 45%,#f3b6d8);display:grid;place-items:center;text-align:center;color:#5a3b1c;padding:24px;overflow:hidden}
+.hero .photo .pl{max-width:30em;font-size:15px;background:rgba(255,255,255,.75);border:2px dashed var(--kari);border-radius:14px;padding:14px 18px;margin-left:min(36vw,440px)}
+.hero .photo .pl b{color:var(--kari)}
+.hero .copy{position:absolute;left:max(5vw,16px);bottom:clamp(24px,4vw,56px);max-width:420px;background:#fff;color:#2b2420;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(43,36,32,.15)}
+.hero .copy p{font-size:16px;font-weight:500}
+.hero .logocard{box-shadow:none;padding:0;margin-bottom:10px;max-width:100%}
+.open{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:10px;font-size:14px}
+@media(max-width:860px){.hero .photo{height:clamp(240px,56vw,380px)}.hero .photo .pl{margin-left:0}.hero .copy{position:static;max-width:none;box-shadow:none;border-radius:0;padding:24px max(5vw,16px)}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.feat{border-top:8px solid var(--or)}
+.feat:nth-child(2){border-top-color:var(--sun)}
+.feat:nth-child(3){border-top-color:var(--pink)}
+.feat:nth-child(1){border-top-color:var(--pur)}
+.office{display:grid;gap:12px;align-content:start}
+.ph{aspect-ratio:16/9;border-radius:16px;background:repeating-linear-gradient(135deg,var(--sunpale) 0 14px,transparent 14px 28px),var(--bg);border:2px dashed var(--line);display:grid;place-items:center;color:var(--sub);font-size:15px;text-align:center;padding:12px}
+.pref{font-size:14px;color:var(--sub);font-weight:700}
+.oname{font-size:clamp(24px,3vw,30px)}
+dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:0;font-size:16px}
+dl.info dt{font-weight:700}
+dl.info dd{margin:0}
+.lead{font-size:clamp(18px,1.9vw,20px)}
+blockquote{margin:0 0 1.2em;padding:clamp(20px,3vw,32px);background:var(--grad);color:#fff;border-radius:22px;font:900 clamp(22px,2.8vw,30px)/1.6 "Zen Kaku Gothic New",sans-serif}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:16px 0;border-top:2px dotted var(--line)}
+.steps li:last-child{border-bottom:2px dotted var(--line)}
+.num{width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:900 22px "Zen Kaku Gothic New",sans-serif}
+.steps h3{margin-top:8px}
+.day{list-style:none;padding:0;margin:0}
+.day li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.day b{font:900 20px "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+details{border-bottom:2px dotted var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details p{margin:0 0 16px}
+form{display:grid;gap:18px;max-width:640px}
+label{font-weight:700;display:block;margin-bottom:6px}
+.req{color:var(--tom);font-size:13px;margin-left:6px;white-space:nowrap}
+input,select,textarea{width:100%;font:16px/1.5 "Noto Sans JP",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:50px}
+textarea{min-height:140px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 18px}
+.chk label{font-weight:500;display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--pur)}
+.sent{display:none}
+.sent.on{display:block}
+.tel{color:var(--pur);font:900 clamp(26px,3.4vw,34px)/1.2 "Zen Kaku Gothic New",sans-serif;white-space:nowrap;text-decoration:none}
+.page{display:none}
+.page.on{display:block}
+.ph-title{background:var(--sunpale);color:var(--ink);border-bottom:6px solid var(--sun)}
+.ph-title p{margin:0}
+.crumb{font-size:14px;margin-bottom:6px;font-weight:500}
+.cta-band{background:var(--sunpale);color:var(--ink);border-top:6px solid var(--sun)}
+.cta-band .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-band h2{margin-bottom:.2em}
+.cta-band h2::before{background:#fff;box-shadow:.7em -.35em 0 -.12em var(--pur)}
+footer{background:#2b2420;color:#f3ece2;font-size:15px}
+footer a{color:#f3ece2}
+.ft{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.ft{grid-template-columns:minmax(0,1fr)}}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+@media(prefers-reduced-motion:no-preference){.lamp{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}}
+@media(max-width:600px){body{font-size:16px}nav{margin-left:0}nav a{padding:8px 10px;font-size:14px}.steps li{grid-template-columns:46px minmax(0,1fr);gap:12px}.num{width:42px;height:42px;font-size:18px}dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。</div>
+<header><div class="hd">
+<a class="logo" href="#home"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
+<nav id="nav" aria-label="メインメニュー">
+<a href="#home">ホーム</a><a href="#about">法人紹介・特徴</a><a href="#niihama">新居浜事業所</a><a href="#hikone">彦根事業所</a><a href="#contact" class="cta">お問い合わせ</a>
+</nav></div></header>
+
+<main>
+<section class="page" id="p-home">
+<div class="hero">
+<div class="photo" role="img" aria-label="トップ写真の枠"><div class="pl"><b>トップ写真（イメージ）</b><br>明るい作業スペースで、利用者さんとスタッフが並んで作業している写真を想定しています。仮のイメージ写真を生成して入れ、実際の写真が届いたら差し替えます。</div></div>
+<div class="copy">
+<span class="open">2027年2月 開所予定</span>
+<h1 class="logocard"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所　すべての人に希望を与えたい。Hope for everyone." width="900" height="600"></h1>
+<p>人生の途中で、少し立ち止まれる場所。<span class="kari">仮コピー</span><br>就労継続支援B型事業所「寄り道」は、愛媛県新居浜市と滋賀県彦根市に開所します。自分に合った仕事やペースを、ここで一緒に見つけませんか。</p>
+<div class="row"><a class="btn p" href="#contact">見学・相談のお問い合わせ</a></div>
+</div>
+</div>
+
+<section class="band"><div class="in g2" style="align-items:center">
+<div>
+<h2>「寄り道」という名前に込めた想い</h2>
+<p class="lead">人生の途中で少し立ち止まり、自分に合った仕事やペースを見つけられる場所にしたい。そんな思いを込めています。</p>
+<a class="btn" href="#about">法人紹介・特徴を見る</a>
+</div>
+<blockquote>「自分にもできることがある」<br>「誰かの役に立てた」<br>そう感じられる毎日を。</blockquote>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2>2つの事業所</h2>
+<div class="g2" id="officeCards"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>寄り道の特徴</h2>
+<div class="g3" id="feats"></div>
+</div></section>
+
+<section class="band pale"><div class="in g2">
+<div><h2>ご利用までの流れ</h2><p>見学・ご相談から利用開始まで、ていねいにご案内します。受給者証をお持ちでない方も、まずはご相談ください。</p><a class="btn" href="#about">流れとよくある質問</a></div>
+<ol class="steps" id="miniSteps"></ol>
+</div></section>
+</section>
+
+<section class="page" id="p-about">
+<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ 法人紹介・特徴</div><h1>法人紹介・事業所の特徴</h1><p>合同会社隣人の想いと、「寄り道」が大切にしていること。</p></div></div>
+<section class="band"><div class="in g2" style="align-items:start">
+<div><h2>創業の想い</h2><blockquote>あなたの隣人を<br>自分自身のように愛しなさい。</blockquote></div>
+<div style="padding-top:clamp(0px,4vw,64px)"><p class="lead">「あなたの隣人を自分自身のように愛しなさい。」この言葉を大切にし、身近な地域で、障害のある方が自分のペースで働き、将来に希望を持てる場所をつくりたいと考え、合同会社隣人を設立しました。</p></div>
+</div></section>
+<section class="band pale"><div class="in g2" style="align-items:center">
+<div><h2>「寄り道」という名前</h2><p class="lead">就労継続支援B型事業所「寄り道」という名前には、人生の途中で少し立ち止まり、自分に合った仕事やペースを見つけられる場所にしたいという思いを込めています。</p><p class="lead">日々の作業を通じて、「自分にもできることがある」「誰かの役に立てた」と感じられる機会をつくり、その積み重ねが自信や次の一歩につながるよう、一人ひとりを支えていきたいと考えています。</p></div>
+<div class="ph" style="aspect-ratio:4/3">事業所の雰囲気が伝わる写真<br>（ご提供後に掲載）</div>
+</div></section>
+<section class="band"><div class="in">
+<h2>寄り道の特徴</h2>
+<div class="g3" id="feats2"></div>
+<p style="margin-top:1em;font-size:14px;color:var(--sub)">特徴3項目は、創業の想いから構成した案です。作業内容や支援体制が決まり次第、具体的な内容に書き換えます。</p>
+</div></section>
+<section class="band pale"><div class="in g2">
+<div><h2>ご利用の流れ</h2><h3>就労継続支援B型とは</h3><p>障害者総合支援法にもとづく福祉サービスのひとつです。一般の企業で働くことに不安がある方が、雇用契約を結ばずに、体調に合わせて作業や訓練に取り組み、作業に応じた工賃を受け取ることができます。</p><p>利用には、お住まいの市町村が発行する「障害福祉サービス受給者証」が必要です。申請の進め方も一緒にご案内します。</p></div>
+<ol class="steps" id="steps"></ol>
+</div></section>
+<section class="band"><div class="in" style="max-width:860px">
+<h2>よくある質問</h2>
+<div id="faq"></div>
+<p style="margin-top:1.4em;font-size:14px;color:var(--sub)">「仮」の回答は、運営内容が確定し次第差し替えます。</p>
+</div></section>
+<section class="band pale"><div class="in"><h2>法人概要</h2><dl class="info card" id="corp"></dl></div></section>
+</section>
+
+<section class="page" id="p-niihama"></section>
+<section class="page" id="p-hikone"></section>
+
+<section class="page" id="p-contact">
+<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ お問い合わせ</div><h1>見学・お問い合わせ</h1><p>ご本人、ご家族、相談支援専門員・支援機関の方、どなたからでもお気軽にどうぞ。</p></div></div>
+<section class="band"><div class="in g2" style="align-items:start">
+<div>
+<form id="f" novalidate>
+<div><label for="f-who">ご相談者さま<span class="req">必須</span></label><select id="f-who"><option value="">選択してください</option><option>ご本人</option><option>ご家族</option><option>相談支援専門員・支援機関</option><option>その他</option></select></div>
+<div><label>ご希望の事業所<span class="req">必須</span></label><div class="chk"><label><input type="checkbox" id="f-n"> 新居浜</label><label><input type="checkbox" id="f-h"> 彦根</label><label><input type="checkbox" id="f-u"> まだ決めていない</label></div></div>
+<div><label>ご用件</label><div class="chk"><label><input type="checkbox" id="f-v"> 見学したい</label><label><input type="checkbox" id="f-c"> 相談したい</label><label><input type="checkbox" id="f-d"> 資料がほしい</label></div></div>
+<div><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" autocomplete="name"></div>
+<div><label for="f-tel">お電話番号</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" autocomplete="email"></div>
+<div><label for="f-msg">ご質問・ご希望の日時など</label><textarea id="f-msg"></textarea></div>
+<p id="f-err" role="alert" style="color:var(--tom);font-weight:700;margin:0"></p>
+<div><button class="btn p" type="submit">内容を確認して送信</button></div>
+</form>
+<div class="sent kbox" id="sent" role="status"><b>デザイン確認用のため、実際には送信されません。</b><br>本番では送信後に受付完了の画面を表示し、ご指定のアドレスに通知メールが届くようにします。<br><button class="btn" type="button" id="again" style="margin-top:12px">フォームに戻る</button></div>
+</div>
+<div class="card" style="display:grid;gap:12px;align-content:start">
+<h3>お電話でのお問い合わせ</h3>
+<div><div class="pref">運営：合同会社隣人</div><a class="tel" href="tel:05017940745">050-1794-0745</a></div>
+<p style="margin:0;font-size:15px" class="tbd">受付時間と、事業所ごとの電話番号の有無は確認中です。<span class="kari">確認中</span></p>
+<h3 style="margin-top:10px">LINEでのご相談</h3>
+<p style="margin:0" class="tbd">公式LINEを開設される場合は、友だち追加ボタンをここに設置します。<span class="kari">ご提案</span></p>
+</div>
+</div></section>
+</section>
+</main>
+
+<section class="band cta-band"><div class="in">
+<div><h2>まずは見学から、気軽に寄り道を。</h2><p style="margin:0">開所前のご相談も受け付けています。<span class="kari">要確認</span></p></div>
+<a class="btn p" href="#contact">見学・相談のお問い合わせ</a>
+</div></section>
+<footer class="band"><div class="in ft">
+<div><div class="logocard" style="max-width:220px;padding:10px 12px"><img src="logo.jpg" alt="寄り道 ロゴ" width="900" height="600"></div><p style="margin-top:10px">運営：合同会社隣人<br>愛媛県新居浜市宮西町5番80号<br>TEL 050-1794-0745</p></div>
+<div><b>事業所（2027年2月 開所予定）</b><ul><li>寄り道 新居浜<br>愛媛県新居浜市若水町1丁目9-19 1階</li><li>寄り道 彦根<br>滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階</li></ul></div>
+<div><b>メニュー</b><ul><li><a href="#about">法人紹介・特徴</a></li><li><a href="#niihama">新居浜事業所</a></li><li><a href="#hikone">彦根事業所</a></li><li><a href="#contact">お問い合わせ</a></li><li style="color:#b9ad9f">プライバシーポリシー（作成予定）</li></ul></div>
+</div><div class="in" style="margin-top:28px;font-size:13px;color:#b9ad9f">© 合同会社隣人</div></footer>
+
+<script>
+{
+const T='<span class="kari">確認中</span>';
+const offices=[
+{id:'niihama',short:'寄り道 新居浜',full:'就労継続支援B型事業所 寄り道 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',photo:'外観・室内の写真<br>（12月中に撮影予定）'},
+{id:'hikone',short:'寄り道 彦根',full:'就労継続支援B型事業所 寄り道 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',photo:'外観・室内の写真<br>（内装工事後、1月以降に撮影予定）'}];
+const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office"><div class="ph">${o.photo}</div><div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
+const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
+const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
+document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
+const rows=o=>[['事業所名',o.full],['開所','2027年2月 予定'],['所在地',o.addr],['電話番号',T],['定員',T],['開所日・時間',T],['作業内容','決まり次第掲載します'],['送迎',T]];
+const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','昼休憩'],['13:00','午後の作業'],['15:00','終わりの会・帰宅']];
+const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div><h1>${o.short}</h1><p>${o.pref}・2027年2月 開所予定</p></div></div>
+<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="ph" style="aspect-ratio:4/3">${o.photo}</div><p>事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
+<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="kbox"><b>決まり次第掲載します。</b> 作業ごとに写真と短い説明をつけ、どんな仕事か一目で分かる形で紹介します。</div></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">時間はレイアウト確認用の例です。実際の時間割に差し替えます。</p></div></div></section>
+<section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.addr)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="ph" style="aspect-ratio:16/10">地図（本番ではGoogleマップを埋め込みます）</div></div></section>`;
+offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
+document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['代表者',T],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所','寄り道 新居浜（愛媛県新居浜市）<br>寄り道 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+const steps=[['お問い合わせ','お電話またはフォームからご連絡ください。ご本人・ご家族・支援者の方、どなたからでも大丈夫です。'],['見学・体験','事業所の雰囲気を実際に見ていただけます。体験利用の可否は確認中です。'],['受給者証の申請','お住まいの市町村の窓口で、障害福祉サービス受給者証を申請します。手続きの進め方をご案内します。'],['ご契約','サービス内容をご説明し、納得いただいたうえで契約します。'],['利用開始','通う日数や時間を相談しながら、無理のないペースでスタートします。']];
+const stepHtml=(s,short)=>s.map((x,i)=>`<li><span class="num">${i+1}</span><div><h3>${x[0]}</h3>${short?'':`<p style="margin:0">${x[1]}</p>`}</div></li>`).join('');
+document.getElementById('steps').innerHTML=stepHtml(steps,false);
+document.getElementById('miniSteps').innerHTML=stepHtml(steps,true);
+const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','作業内容は現在準備中です。決まり次第、各事業所のページでご紹介します。',0],['週に何日から通えますか？','運営内容の確定後に掲載します。',1],['送迎はありますか？','運営内容の確定後に掲載します。',1],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
+document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}${q[2]?'<span class="kari">仮</span>':''}</summary><p>${q[1]}</p></details>`).join('');
+const pages=['home','about','niihama','hikone','contact'];
+const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+const f=document.getElementById('f'),sent=document.getElementById('sent'),err=document.getElementById('f-err');
+f.addEventListener('submit',e=>{e.preventDefault();const miss=[];if(!document.getElementById('f-who').value)miss.push('ご相談者さま');if(!['f-n','f-h','f-u'].some(i=>document.getElementById(i).checked))miss.push('ご希望の事業所');if(!document.getElementById('f-name').value.trim())miss.push('お名前');const m=document.getElementById('f-mail');if(!m.value.trim()||!m.checkValidity())miss.push('メールアドレス');if(miss.length){err.textContent=miss.join('、')+' を入力してください。';return}err.textContent='';f.style.display='none';sent.classList.add('on')});
+document.getElementById('again').addEventListener('click',()=>{sent.classList.remove('on');f.style.display=''});
+}
+</script>
+</body>
+</html>
