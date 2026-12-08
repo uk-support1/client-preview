@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>寄り道 初期デザイン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
@@ -69,14 +69,17 @@ nav a.cta{background:var(--grad);color:#fff}
 .kbox b{color:var(--kari)}
 .tbd{color:var(--sub)}
 .hero{position:relative;background:var(--bg)}
-.hero .photo{position:relative;height:clamp(360px,48vw,600px);background:linear-gradient(135deg,#ffe9a8,#ffc58a 45%,#f3b6d8);display:grid;place-items:center;text-align:center;color:#5a3b1c;padding:24px;overflow:hidden}
-.hero .photo .pl{max-width:30em;font-size:15px;background:rgba(255,255,255,.75);border:2px dashed var(--kari);border-radius:14px;padding:14px 18px;margin-left:min(36vw,440px)}
-.hero .photo .pl b{color:var(--kari)}
+.hero .photo{position:relative;height:clamp(360px,48vw,600px);overflow:hidden;background:#f4efe6}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.cap{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#5b5260;font-size:12px;border-radius:999px;padding:3px 10px}
+.imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
+.imgf img{display:block;width:100%;height:100%;object-fit:cover}
+.imgf.wide{aspect-ratio:16/9}
 .hero .copy{position:absolute;left:max(5vw,16px);bottom:clamp(24px,4vw,56px);max-width:420px;background:#fff;color:#2b2420;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(43,36,32,.15)}
 .hero .copy p{font-size:16px;font-weight:500}
 .hero .logocard{box-shadow:none;padding:0;margin-bottom:10px;max-width:100%}
 .open{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:10px;font-size:14px}
-@media(max-width:860px){.hero .photo{height:clamp(240px,56vw,380px)}.hero .photo .pl{margin-left:0}.hero .copy{position:static;max-width:none;box-shadow:none;border-radius:0;padding:24px max(5vw,16px)}}
+@media(max-width:860px){.hero .photo{height:clamp(240px,56vw,380px)}.hero .photo img{object-position:78% center}.hero .copy{position:static;max-width:none;box-shadow:none;border-radius:0;padding:24px max(5vw,16px)}}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
 @media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
@@ -146,7 +149,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <main>
 <section class="page" id="p-home">
 <div class="hero">
-<div class="photo" role="img" aria-label="トップ写真の枠"><div class="pl"><b>トップ写真（イメージ）</b><br>明るい作業スペースで、利用者さんとスタッフが並んで作業している写真を想定しています。仮のイメージ写真を生成して入れ、実際の写真が届いたら差し替えます。</div></div>
+<div class="photo"><img src="images/hero.jpg" alt="明るい作業スペースで並んで作業する様子（イメージ写真）"><span class="cap">イメージ写真</span></div>
 <div class="copy">
 <span class="open">2027年2月 開所予定</span>
 <h1 class="logocard"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所　すべての人に希望を与えたい。Hope for everyone." width="900" height="600"></h1>
@@ -188,7 +191,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 </div></section>
 <section class="band pale"><div class="in g2" style="align-items:center">
 <div><h2>「寄り道」という名前</h2><p class="lead">就労継続支援B型事業所「寄り道」という名前には、人生の途中で少し立ち止まり、自分に合った仕事やペースを見つけられる場所にしたいという思いを込めています。</p><p class="lead">日々の作業を通じて、「自分にもできることがある」「誰かの役に立てた」と感じられる機会をつくり、その積み重ねが自信や次の一歩につながるよう、一人ひとりを支えていきたいと考えています。</p></div>
-<div class="ph" style="aspect-ratio:4/3">事業所の雰囲気が伝わる写真<br>（ご提供後に掲載）</div>
+<div class="imgf"><img src="images/about.jpg" alt="スタッフが手元の作業を一緒に確認する様子（イメージ写真）" loading="lazy"><span class="cap">イメージ写真</span></div>
 </div></section>
 <section class="band"><div class="in">
 <h2>寄り道の特徴</h2>
@@ -252,18 +255,18 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 {
 const T='<span class="kari">確認中</span>';
 const offices=[
-{id:'niihama',short:'寄り道 新居浜',full:'就労継続支援B型事業所 寄り道 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',photo:'外観・室内の写真<br>（12月中に撮影予定）'},
-{id:'hikone',short:'寄り道 彦根',full:'就労継続支援B型事業所 寄り道 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',photo:'外観・室内の写真<br>（内装工事後、1月以降に撮影予定）'}];
+{id:'niihama',short:'寄り道 新居浜',full:'就労継続支援B型事業所 寄り道 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',photo:'外観・室内の写真<br>（12月中に撮影予定）',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'hikone',short:'寄り道 彦根',full:'就労継続支援B型事業所 寄り道 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',photo:'外観・室内の写真<br>（内装工事後、1月以降に撮影予定）',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
-document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office"><div class="ph">${o.photo}</div><div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
+document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
 const rows=o=>[['事業所名',o.full],['開所','2027年2月 予定'],['所在地',o.addr],['電話番号',T],['定員',T],['開所日・時間',T],['作業内容','決まり次第掲載します'],['送迎',T]];
 const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','昼休憩'],['13:00','午後の作業'],['15:00','終わりの会・帰宅']];
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div><h1>${o.short}</h1><p>${o.pref}・2027年2月 開所予定</p></div></div>
-<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="ph" style="aspect-ratio:4/3">${o.photo}</div><p>事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
-<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="kbox"><b>決まり次第掲載します。</b> 作業ごとに写真と短い説明をつけ、どんな仕事か一目で分かる形で紹介します。</div></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">時間はレイアウト確認用の例です。実際の時間割に差し替えます。</p></div></div></section>
+<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真','実際の写真は')}）</span></div><p>事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
+<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="imgf wide" style="margin-bottom:14px"><img src="images/work.jpg" alt="軽作業の手元（イメージ写真）" loading="lazy"><span class="cap">作業のイメージ写真</span></div><div class="kbox"><b>決まり次第掲載します。</b> 作業ごとに写真と短い説明をつけ、どんな仕事か一目で分かる形で紹介します。</div></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">時間はレイアウト確認用の例です。実際の時間割に差し替えます。</p></div></div></section>
 <section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.addr)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="ph" style="aspect-ratio:16/10">地図（本番ではGoogleマップを埋め込みます）</div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
 document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['代表者',T],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所','寄り道 新居浜（愛媛県新居浜市）<br>寄り道 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
