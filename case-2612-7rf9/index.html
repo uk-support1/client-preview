@@ -68,18 +68,39 @@ nav a.cta{background:var(--grad);color:#fff}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
 .tbd{color:var(--sub)}
-.hero{position:relative;background:var(--bg)}
-.hero .photo{position:relative;height:clamp(360px,48vw,600px);overflow:hidden;background:#f4efe6}
-.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#2b2420;color:#fff;isolation:isolate}
+.hero .slides,.hero .slide{position:absolute;inset:0}
+.hero .slide{opacity:0;transition:opacity 1.6s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform-origin:70% 55%;transform:scale(1.02)}
+.hero .slide.on img{animation:kb 8s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.hero .veil{position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);background:linear-gradient(90deg,rgba(30,18,40,.62),rgba(30,18,40,.38) 38%,rgba(30,18,40,0) 62%);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 30%,transparent 62%)}
+.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,18,40,.35),transparent 55%)}
+.hero .copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,20px);max-width:720px}
+.hero .eyebrow{font:700 13px/1.4 "Noto Sans JP",sans-serif;letter-spacing:.32em;opacity:.92;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:36px;height:2px;background:var(--grad)}
+.hero h1 span{display:block;white-space:nowrap}.hero h1{max-width:none;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(40px,6.4vw,84px);line-height:1.18;letter-spacing:.06em;margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .en{font:italic 400 clamp(18px,2vw,24px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.06em;opacity:.95;margin-bottom:22px}
+.hero .lead{font-size:16px;font-weight:500;line-height:1.95;max-width:30em;margin-bottom:26px;opacity:.95}
+.hero .open{align-self:flex-start}
+.hero .kari{background:rgba(255,255,255,.9)}
+.hero .cap{z-index:2}
+.hero .dots{position:absolute;z-index:2;left:max(6vw,20px);bottom:26px;display:flex;gap:8px}
+.hero .dots i{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.hero .dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bar 7s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .in-anim>*{opacity:0;transform:translateY(14px);animation:up .9s ease forwards}
+.hero .in-anim>*:nth-child(2){animation-delay:.15s}.hero .in-anim>*:nth-child(3){animation-delay:.3s}.hero .in-anim>*:nth-child(4){animation-delay:.45s}.hero .in-anim>*:nth-child(5){animation-delay:.6s}.hero .in-anim>*:nth-child(6){animation-delay:.75s}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:860px){.hero{height:min(90svh,780px);min-height:600px}.hero .slide img{object-position:70% 30%;transform-origin:70% 30%}.hero .veil{background:linear-gradient(0deg,rgba(30,18,40,.72),rgba(30,18,40,.45) 45%,rgba(30,18,40,0) 70%);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 72%);mask-image:linear-gradient(0deg,#000 40%,transparent 72%)}.hero .shade{background:linear-gradient(0deg,rgba(30,18,40,.4),transparent 60%)}.hero .copy{justify-content:flex-end;padding:0 max(5vw,18px) 64px;max-width:none}.hero .eyebrow{letter-spacing:.16em;font-size:12px;margin-bottom:12px}.hero .en{margin-bottom:14px}.hero .lead{font-size:15px;line-height:1.85;margin-bottom:20px}.hero .dots{bottom:24px;left:max(5vw,18px)}}
+@media(prefers-reduced-motion:reduce){.hero .slide.on img,.hero .dots i.on::after,.hero .in-anim>*{animation:none;opacity:1;transform:none}.hero .slide{transition:none}}
 .cap{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#5b5260;font-size:12px;border-radius:999px;padding:3px 10px}
 .imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
 .imgf img{display:block;width:100%;height:100%;object-fit:cover}
 .imgf.wide{aspect-ratio:16/9}
-.hero .copy{position:absolute;left:max(5vw,16px);bottom:clamp(24px,4vw,56px);max-width:420px;background:#fff;color:#2b2420;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(43,36,32,.15)}
-.hero .copy p{font-size:16px;font-weight:500}
-.hero .logocard{box-shadow:none;padding:0;margin-bottom:10px;max-width:100%}
 .open{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:10px;font-size:14px}
-@media(max-width:860px){.hero .photo{height:clamp(240px,56vw,380px)}.hero .photo img{object-position:78% center}.hero .copy{position:static;max-width:none;box-shadow:none;border-radius:0;padding:24px max(5vw,16px)}}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
 @media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
@@ -149,13 +170,22 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <main>
 <section class="page" id="p-home">
 <div class="hero">
-<div class="photo"><img src="images/hero.jpg" alt="明るい作業スペースで並んで作業する様子（イメージ写真）"><span class="cap">イメージ写真</span></div>
-<div class="copy">
-<span class="open">2027年2月 開所予定</span>
-<h1 class="logocard"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所　すべての人に希望を与えたい。Hope for everyone." width="900" height="600"></h1>
-<p>人生の途中で、少し立ち止まれる場所。<span class="kari">仮コピー</span><br>就労継続支援B型事業所「寄り道」は、愛媛県新居浜市と滋賀県彦根市に開所します。自分に合った仕事やペースを、ここで一緒に見つけませんか。</p>
+<div class="slides" aria-hidden="true">
+<div class="slide on"><img src="images/hero.jpg" alt=""></div>
+<div class="slide"><img src="images/work.jpg" alt=""></div>
+<div class="slide"><img src="images/niihama.jpg" alt=""></div>
+<div class="slide"><img src="images/hikone.jpg" alt=""></div>
+</div>
+<div class="veil"></div><div class="shade"></div>
+<div class="copy in-anim">
+<p class="eyebrow">YORIMICHI　就労継続支援B型事業所</p>
+<h1><span>すべての人に、</span><span><em>希望</em>を。</span></h1>
+<p class="en">Hope for everyone.</p>
+<p class="lead">人生の途中で、少し立ち止まれる場所。<span class="kari">仮コピー</span><br>愛媛県新居浜市と滋賀県彦根市に、2027年2月開所予定。自分に合った仕事やペースを、ここで一緒に見つけませんか。</p>
 <div class="row"><a class="btn p" href="#contact">見学・相談のお問い合わせ</a></div>
 </div>
+<div class="dots" aria-hidden="true"></div>
+<span class="cap">イメージ写真</span>
 </div>
 
 <section class="band"><div class="in g2" style="align-items:center">
@@ -283,6 +313,12 @@ const f=document.getElementById('f'),sent=document.getElementById('sent'),err=do
 f.addEventListener('submit',e=>{e.preventDefault();const miss=[];if(!document.getElementById('f-who').value)miss.push('ご相談者さま');if(!['f-n','f-h','f-u'].some(i=>document.getElementById(i).checked))miss.push('ご希望の事業所');if(!document.getElementById('f-name').value.trim())miss.push('お名前');const m=document.getElementById('f-mail');if(!m.value.trim()||!m.checkValidity())miss.push('メールアドレス');if(miss.length){err.textContent=miss.join('、')+' を入力してください。';return}err.textContent='';f.style.display='none';sent.classList.add('on')});
 document.getElementById('again').addEventListener('click',()=>{sent.classList.remove('on');f.style.display=''});
 }
+</script>
+<script>
+{const h=document.querySelector('.hero');const ss=[...h.querySelectorAll('.slide')];const dots=h.querySelector('.dots');
+dots.innerHTML=ss.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');const ds=[...dots.children];let i=0;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(ss.length>1)setInterval(()=>{const n=(i+1)%ss.length;ss[n].classList.add('on');ds[n].classList.add('on');const p=i;setTimeout(()=>{ss[p].classList.remove('on')},1600);ds[p].classList.remove('on');i=n;},rm?9000:7000);}
 </script>
 </body>
 </html>
