@@ -29,9 +29,9 @@
 --card:light-dark(#ffffff,#25211d);
 --kari:light-dark(#2f6fd6,#7fa8f0);
 --karibg:light-dark(#eef4ff,#1e2a40);
---tint:30,18,40;--btnsh:#4a0f8f;--emgrad:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f)}
-/* カラー案B：森と陽だまり（緑×からし色）。?c=b または切替ボタンで適用 */
-:root.c-b{--pur:light-dark(#2f6b4f,#8fd1ad);--pink:light-dark(#c98a1e,#f0b44a);--grad:linear-gradient(100deg,#24543d,#3d7f58 55%,#6f9a3a);--sun:light-dark(#f2c14e,#d9a32a);--sunpale:light-dark(#f6f3e4,#23251c);--or:light-dark(#d98a2b,#f0a44a);--line:light-dark(#e6e0cc,#353a30);--tint:20,36,28;--btnsh:#173a29;--emgrad:linear-gradient(100deg,#fff4c9,#f6d77a 50%,#e9b949)}
+--tint:30,18,40;--btnsh:#4a0f8f;--emgrad:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f);--ongrad:#fff}
+/* カラー案B：ひだまり（やさしい黄色×オレンジ、ポップでにぎやか）。?c=b または切替ボタンで適用 */
+:root.c-b{--pur:light-dark(#c45c14,#ffb366);--pink:light-dark(#ff8a7a,#ff9f90);--grad:linear-gradient(100deg,#ffa94d,#ffc44d 55%,#ffd96b);--ongrad:#4a2a0a;--sun:light-dark(#ffcf4d,#e0a816);--sunpale:light-dark(#fff6df,#2a251c);--or:light-dark(#ff9b3d,#ffab5c);--line:light-dark(#f3e4c4,#3a342e);--tint:84,48,18;--btnsh:#d98326;--emgrad:linear-gradient(100deg,#fff3c2,#ffd45c 50%,#ffae4d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -61,9 +61,9 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:var(--sunpale)}
 nav a[aria-current=page]{background:var(--sunpale);color:var(--pur);box-shadow:inset 0 -3px 0 var(--sun)}
-nav a.cta{background:var(--grad);color:#fff}
+nav a.cta{background:var(--grad);color:var(--ongrad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #2b2420;background:#fff;color:#2b2420;font-size:16px;cursor:pointer}
-.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 0 var(--btnsh)}
+.btn.p{background:var(--grad);border:0;color:var(--ongrad);box-shadow:0 4px 0 var(--btnsh)}
 .btn:hover{transform:translateY(-1px)}
 :focus-visible{outline:3px solid var(--kari);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -104,7 +104,7 @@ nav a.cta{background:var(--grad);color:#fff}
 .imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
 .imgf img{display:block;width:100%;height:100%;object-fit:cover}
 .imgf.wide{aspect-ratio:16/9}
-.open{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:10px;font-size:14px}
+.open{display:inline-block;background:var(--grad);color:var(--ongrad);border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:10px;font-size:14px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
 @media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
@@ -122,11 +122,11 @@ dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18
 dl.info dt{font-weight:700}
 dl.info dd{margin:0}
 .lead{font-size:clamp(18px,1.9vw,20px)}
-blockquote{margin:0 0 1.2em;padding:clamp(20px,3vw,32px);background:var(--grad);color:#fff;border-radius:22px;font:900 clamp(22px,2.8vw,30px)/1.6 "Zen Kaku Gothic New",sans-serif}
+blockquote{margin:0 0 1.2em;padding:clamp(20px,3vw,32px);background:var(--grad);color:var(--ongrad);border-radius:22px;font:900 clamp(22px,2.8vw,30px)/1.6 "Zen Kaku Gothic New",sans-serif}
 .steps{list-style:none;padding:0;margin:0}
 .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:16px 0;border-top:2px dotted var(--line)}
 .steps li:last-child{border-bottom:2px dotted var(--line)}
-.num{width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:900 22px "Zen Kaku Gothic New",sans-serif}
+.num{width:54px;height:54px;border-radius:50%;background:var(--grad);color:var(--ongrad);display:grid;place-items:center;font:900 22px "Zen Kaku Gothic New",sans-serif}
 .steps h3{margin-top:8px}
 .day{list-style:none;padding:0;margin:0}
 .day li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
@@ -165,7 +165,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <script>{const q=new URLSearchParams(location.search).get('c');if(q=='b')document.documentElement.classList.add('c-b')}</script>
 </head>
 <body>
-<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。<span class="cswitch" role="group" aria-label="カラー案の切り替え">カラー案：<button type="button" data-c="a">A 紫</button><button type="button" data-c="b">B 緑</button></span></div>
+<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。<span class="cswitch" role="group" aria-label="カラー案の切り替え">カラー案：<button type="button" data-c="a">A 紫</button><button type="button" data-c="b">B 黄・オレンジ</button></span></div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
 <nav id="nav" aria-label="メインメニュー">
