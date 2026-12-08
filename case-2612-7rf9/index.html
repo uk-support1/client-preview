@@ -71,7 +71,6 @@ nav a.cta{background:var(--grad);color:var(--ongrad)}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
 .tbd{color:var(--sub)}
-.cswitch{display:inline-flex;gap:6px;align-items:center;margin-left:12px;white-space:nowrap}.cswitch button{font:700 13px/1 "Noto Sans JP",sans-serif;border:1.5px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}.cswitch button[aria-pressed=true]{background:#fff;color:#2f6fd6}
 .hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#2b2420;color:#fff;isolation:isolate}
 .hero .slides,.hero .slide{position:absolute;inset:0}
 .hero .slide{opacity:0;transition:opacity 1.6s ease}
@@ -165,7 +164,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <script>{const q=new URLSearchParams(location.search).get('c');if(q=='b')document.documentElement.classList.add('c-b')}</script>
 </head>
 <body>
-<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。<span class="cswitch" role="group" aria-label="カラー案の切り替え">カラー案：<button type="button" data-c="a">A 紫</button><button type="button" data-c="b">B 黄・オレンジ</button></span></div>
+<div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。</div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
 <nav id="nav" aria-label="メインメニュー">
@@ -325,11 +324,6 @@ document.getElementById('again').addEventListener('click',()=>{sent.classList.re
 dots.innerHTML=ss.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');const ds=[...dots.children];let i=0;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(ss.length>1)setInterval(()=>{const n=(i+1)%ss.length;ss[n].classList.add('on');ds[n].classList.add('on');const p=i;setTimeout(()=>{ss[p].classList.remove('on')},1600);ds[p].classList.remove('on');i=n;},rm?9000:7000);}
-</script>
-<script>
-{const r=document.documentElement;const bs=[...document.querySelectorAll('.cswitch button')];
-const set=c=>{r.classList.toggle('c-b',c==='b');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const u=new URL(location.href);c==='b'?u.searchParams.set('c','b'):u.searchParams.delete('c');history.replaceState(null,'',u)};
-bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));set(r.classList.contains('c-b')?'b':'a');}
 </script>
 </body>
 </html>
