@@ -70,6 +70,7 @@ nav a.cta{background:var(--grad);color:var(--ongrad)}
 .kari{display:inline-block;font:700 12px/1 "Noto Sans JP",sans-serif;color:var(--kari);border:1.5px dashed var(--kari);background:var(--karibg);padding:4px 7px;border-radius:6px;vertical-align:middle;margin-left:6px;white-space:nowrap;letter-spacing:0}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
+.works{list-style:none;padding:0;margin:0;display:grid;gap:10px}.works li{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--or);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}.works b{font-size:17px}.works span{color:var(--sub);font-size:15px}
 .tbd{color:var(--sub)}
 .hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#2b2420;color:#fff;isolation:isolate}
 .hero .slides,.hero .slide{position:absolute;inset:0}
@@ -166,7 +167,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <body>
 <div class="notice">お客様確認用の初期デザインです。ロゴは予定版です。青い点線の「仮」「確認中」マークと写真枠は、今後いただく情報・写真で差し替えます。</div>
 <header><div class="hd">
-<a class="logo" href="#home"><img src="logo.jpg" alt="寄り道 YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
+<a class="logo" href="#home"><img src="logo.jpg" alt="よりみち YORIMICHI 就労継続支援B型事業所" width="96" height="64"></a>
 <nav id="nav" aria-label="メインメニュー">
 <a href="#home">ホーム</a><a href="#about">法人紹介・特徴</a><a href="#niihama">新居浜事業所</a><a href="#hikone">彦根事業所</a><a href="#contact" class="cta">お問い合わせ</a>
 </nav></div></header>
@@ -231,7 +232,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <section class="band"><div class="in">
 <h2>寄り道の特徴</h2>
 <div class="g3" id="feats2"></div>
-<p style="margin-top:1em;font-size:14px;color:var(--sub)">特徴3項目は、創業の想いから構成した案です。作業内容や支援体制が決まり次第、具体的な内容に書き換えます。</p>
+<p style="margin-top:1em;font-size:14px;color:var(--sub)">特徴3項目は、創業の想いから構成した案です。支援体制などが決まり次第、具体的な内容に書き換えます。</p>
 </div></section>
 <section class="band pale"><div class="in g2">
 <div><h2>ご利用の流れ</h2><h3>就労継続支援B型とは</h3><p>障害者総合支援法にもとづく福祉サービスのひとつです。一般の企業で働くことに不安がある方が、雇用契約を結ばずに、体調に合わせて作業や訓練に取り組み、作業に応じた工賃を受け取ることができます。</p><p>利用には、お住まいの市町村が発行する「障害福祉サービス受給者証」が必要です。申請の進め方も一緒にご案内します。</p></div>
@@ -268,7 +269,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <div class="card" style="display:grid;gap:12px;align-content:start">
 <h3>お電話でのお問い合わせ</h3>
 <div><div class="pref">運営：合同会社隣人</div><a class="tel" href="tel:05017940745">050-1794-0745</a></div>
-<p style="margin:0;font-size:15px" class="tbd">受付時間と、事業所ごとの電話番号の有無は確認中です。<span class="kari">確認中</span></p>
+<div class="row" style="gap:18px 32px"><div><div class="pref">寄り道 新居浜</div><a class="tel" href="tel:0897476850">0897-47-6850</a></div><div><div class="pref">寄り道 彦根</div><a class="tel" href="tel:0749474908">0749-47-4908</a></div></div><p style="margin:0;font-size:15px" class="tbd">受付時間は確認中です。<span class="kari">確認中</span></p>
 <h3 style="margin-top:10px">LINEでのご相談</h3>
 <p style="margin:0" class="tbd">公式LINEを開設される場合は、友だち追加ボタンをここに設置します。<span class="kari">ご提案</span></p>
 </div>
@@ -281,27 +282,28 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <a class="btn p" href="#contact">見学・相談のお問い合わせ</a>
 </div></section>
 <footer class="band"><div class="in ft">
-<div><div class="logocard" style="max-width:220px;padding:10px 12px"><img src="logo.jpg" alt="寄り道 ロゴ" width="900" height="600"></div><p style="margin-top:10px">運営：合同会社隣人<br>愛媛県新居浜市宮西町5番80号<br>TEL 050-1794-0745</p></div>
-<div><b>事業所（2027年2月 開所予定）</b><ul><li>寄り道 新居浜<br>愛媛県新居浜市若水町1丁目9-19 1階</li><li>寄り道 彦根<br>滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階</li></ul></div>
-<div><b>メニュー</b><ul><li><a href="#about">法人紹介・特徴</a></li><li><a href="#niihama">新居浜事業所</a></li><li><a href="#hikone">彦根事業所</a></li><li><a href="#contact">お問い合わせ</a></li><li style="color:#b9ad9f">プライバシーポリシー（作成予定）</li></ul></div>
+<div><div class="logocard" style="max-width:220px;padding:10px 12px"><img src="logo.jpg" alt="よりみち ロゴ" width="900" height="600"></div><p style="margin-top:10px">運営：合同会社隣人<br>愛媛県新居浜市宮西町5番80号<br>TEL 050-1794-0745</p></div>
+<div><b>事業所（2027年2月 開所予定）</b><ul><li>寄り道 新居浜<br>愛媛県新居浜市若水町1丁目9-19 1階<br>TEL 0897-47-6850</li><li>寄り道 彦根<br>滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階<br>TEL 0749-47-4908</li></ul></div>
+<div><b>メニュー</b><ul><li><a href="#about">法人紹介・特徴</a></li><li><a href="#niihama">新居浜事業所</a></li><li><a href="#hikone">彦根事業所</a></li><li><a href="#contact">お問い合わせ</a></li><li style="color:#b9ad9f">プライバシーポリシー（作成予定）</li></ul><b style="display:block;margin-top:18px">SNS</b><ul><li><a href="https://www.instagram.com/yorimichi_japan2026/" target="_blank" rel="noopener">Instagram（@yorimichi_japan2026）</a></li></ul></div>
 </div><div class="in" style="margin-top:28px;font-size:13px;color:#b9ad9f">© 合同会社隣人</div></footer>
 
 <script>
 {
 const T='<span class="kari">確認中</span>';
 const offices=[
-{id:'niihama',short:'寄り道 新居浜',full:'就労継続支援B型事業所 寄り道 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',photo:'外観・室内の写真<br>（撮影でき次第差し替え）',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
-{id:'hikone',short:'寄り道 彦根',full:'就労継続支援B型事業所 寄り道 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',photo:'外観・室内の写真<br>（内装工事後、1月以降に撮影予定）',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
+{id:'niihama',short:'寄り道 新居浜',full:'就労継続支援B型事業所 寄り道 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',tel:'0897-47-6850',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'hikone',short:'寄り道 彦根',full:'就労継続支援B型事業所 寄り道 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',tel:'0749-47-4908',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
-const rows=o=>[['事業所名',o.full],['開所','2027年2月 予定'],['所在地',o.addr],['電話番号',T],['定員',T],['開所日・時間',T],['作業内容','決まり次第掲載します'],['送迎',T]];
+const rows=o=>[['事業所名',o.full],['開所','2027年2月 予定'],['所在地',o.addr],['電話番号',`<a href="tel:${o.tel.replace(/-/g,'')}">${o.tel}</a>`],['定員',T],['開所日・時間',T],['作業内容','動画編集、ECサイト運営、軽作業、施設外作業（清掃など）<span class="kari">予定</span>'],['送迎',T]];
+const works=[['クリエイティブ','動画編集'],['ECサイト運営',''],['軽作業','封入、シール貼りなど'],['施設外作業','清掃作業、飲食店の仕込作業など']];
 const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','昼休憩'],['13:00','午後の作業'],['15:00','終わりの会・帰宅']];
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div><h1>${o.short}</h1><p>${o.pref}・2027年2月 開所予定</p></div></div>
 <section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div><p>事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
-<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="imgf wide" style="margin-bottom:14px"><img src="images/work.jpg" alt="軽作業の手元（イメージ写真）" loading="lazy"><span class="cap">作業のイメージ写真</span></div><div class="kbox"><b>決まり次第掲載します。</b> 作業ごとに写真と短い説明をつけ、どんな仕事か一目で分かる形で紹介します。</div></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">時間はレイアウト確認用の例です。実際の時間割に差し替えます。</p></div></div></section>
+<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="imgf wide" style="margin-bottom:14px"><img src="images/work.jpg" alt="軽作業の手元（イメージ写真）" loading="lazy"><span class="cap">作業のイメージ写真</span></div><ul class="works">${works.map(w=>`<li><b>${w[0]}</b>${w[1]?`<span>${w[1]}</span>`:''}</li>`).join('')}</ul><p style="font-size:14px;color:var(--sub);margin-top:10px">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">時間はレイアウト確認用の例です。実際の時間割に差し替えます。</p></div></div></section>
 <section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.addr)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="ph" style="aspect-ratio:16/10">地図（本番ではGoogleマップを埋め込みます）</div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
 document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['代表者',T],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所','寄り道 新居浜（愛媛県新居浜市）<br>寄り道 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
@@ -309,7 +311,7 @@ const steps=[['お問い合わせ','お電話またはフォームからご連�
 const stepHtml=(s,short)=>s.map((x,i)=>`<li><span class="num">${i+1}</span><div><h3>${x[0]}</h3>${short?'':`<p style="margin:0">${x[1]}</p>`}</div></li>`).join('');
 document.getElementById('steps').innerHTML=stepHtml(steps,false);
 document.getElementById('miniSteps').innerHTML=stepHtml(steps,true);
-const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','作業内容は現在準備中です。決まり次第、各事業所のページでご紹介します。',0],['週に何日から通えますか？','運営内容の確定後に掲載します。',1],['送迎はありますか？','運営内容の確定後に掲載します。',1],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
+const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集などのクリエイティブ作業、ECサイト運営、封入・シール貼りなどの軽作業、清掃や飲食店の仕込みなどの施設外作業を予定しています（今後変更になる場合があります）。',1],['週に何日から通えますか？','運営内容の確定後に掲載します。',1],['送迎はありますか？','運営内容の確定後に掲載します。',1],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}${q[2]?'<span class="kari">仮</span>':''}</summary><p>${q[1]}</p></details>`).join('');
 const pages=['home','about','niihama','hikone','contact'];
 const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
