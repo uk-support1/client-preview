@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>整体学校・整体スクールなら独立開業のこりもみ整体スクール｜横浜・井土ヶ谷</title>
+<meta name="description" content="横浜・井土ヶ谷の整体スクール。学費は一般的な学校の約1/5、2〜8名の少人数制で、最短半年でプロの整体師・独立開業を目指せます。体験学習は水・金・日曜に実施中。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f9f5;
+    --bg-2:#eef2ec;
+    --bg-3:#dfe8df;
+    --white:#ffffff;
+    --ink:#24312a;
+    --ink-soft:#6e7c73;
+    --line:rgba(36,49,42,0.12);
+    --green:#2f5d46;        /* 深緑：メインカラー */
+    --green-deep:#22463a;
+    --sage:#8fae96;         /* セージグリーン */
+    --sage-soft:rgba(143,174,150,0.18);
+    --cta:#e9803c;          /* 体験申込ボタンだけの温かい色 */
+    --cta-deep:#d4692a;
+    --font-en:'Marcellus', serif;
+    --font-jp:'Zen Maru Gothic', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-jp);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .container{width:100%;max-width:1160px;margin:0 auto;padding:0 32px;}
+  @media (max-width:480px){ .container{padding:0 22px;} }
+
+  .eyebrow{font-family:var(--font-en);font-size:14px;letter-spacing:0.28em;color:var(--green);display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--green);}
+  .accent{color:var(--green);}
+  .sec-heading{font-size:clamp(25px,3.2vw,38px);font-weight:900;line-height:1.5;}
+  .sec-lead{color:var(--ink-soft);font-size:15px;margin-top:18px;max-width:640px;}
+  .sec-head{margin-bottom:56px;}
+  section{position:relative;padding:120px 0;}
+  .sec-alt{background:var(--white);}
+  @media (max-width:860px){ section{padding:84px 0;} .sec-head{margin-bottom:40px;} }
+
+  /* 写真の仮置き（実際の写真に差し替え） */
+  .ph{position:relative;background:linear-gradient(135deg,var(--bg-3),var(--sage));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.95);font-size:13px;letter-spacing:0.08em;text-align:center;overflow:hidden;}
+  .ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.06) 0 12px,transparent 12px 24px);}
+  .ph span{position:relative;background:rgba(36,49,42,0.35);padding:6px 14px;border-radius:20px;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,.8,.24,1),transform .9s cubic-bezier(.16,.8,.24,1);transition-delay:var(--rd,0s);}
+  .reveal.is-in{opacity:1;transform:none;}
+
+  /* ボタン */
+  .btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cta);color:#fff;font-weight:700;font-size:15px;border-radius:40px;padding:17px 38px;box-shadow:0 14px 30px -12px rgba(233,128,60,0.7);transition:background .3s ease,transform .3s ease;}
+  .btn-cta:hover{background:var(--cta-deep);transform:translateY(-2px);}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid currentColor;font-weight:700;font-size:15px;border-radius:40px;padding:15px 32px;transition:background .3s ease;}
+  .btn-ghost:hover{background:rgba(255,255,255,0.12);}
+
+  /* header */
+  .site-header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:22px 0;transition:background .4s ease,padding .4s ease,box-shadow .4s ease;}
+  .site-header.scrolled{background:rgba(248,249,245,0.92);backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 0 var(--line);}
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;flex-direction:column;line-height:1.3;color:#fff;transition:color .4s ease;}
+  .logo small{font-size:11px;letter-spacing:0.12em;opacity:0.9;}
+  .logo strong{font-size:21px;font-weight:900;letter-spacing:0.04em;}
+  .site-header.scrolled .logo{color:var(--ink);}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:14px;font-weight:700;color:rgba(255,255,255,0.92);transition:color .3s ease;}
+  .site-header.scrolled .nav-links a{color:var(--ink-soft);}
+  .site-header.scrolled .nav-links a:hover{color:var(--ink);}
+  .nav-cta{color:#fff !important;background:var(--cta);padding:11px 24px;border-radius:30px;transition:background .3s ease;}
+  .nav-cta:hover{background:var(--cta-deep);}
+  @media (max-width:960px){ .nav-links a:not(.nav-cta){display:none;} }
+  @media (max-width:480px){ .logo strong{font-size:17px;} .logo small{font-size:10px;} .nav-cta{font-size:12.5px;padding:9px 16px;} }
+
+  /* hero */
+  .hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;}
+  .hero-media{position:absolute;inset:0;}
+  .hero-media .ph{width:100%;height:100%;font-size:14px;}
+  .hero-media .ph span{position:absolute;top:120px;right:32px;}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,30,0.15) 0%,rgba(20,40,30,0.1) 30%,rgba(20,40,30,0.5) 62%,rgba(16,32,24,0.88) 100%);}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:84px;color:#fff;}
+  .hero-eyebrow{font-family:var(--font-en);font-size:14px;letter-spacing:0.32em;margin-bottom:20px;}
+  .hero-title{font-weight:900;font-size:clamp(32px,5.4vw,68px);line-height:1.4;margin-bottom:22px;text-shadow:0 4px 24px rgba(0,0,0,0.35);}
+  .hero-sub{font-size:clamp(14px,1.5vw,16px);max-width:560px;line-height:2;text-shadow:0 2px 10px rgba(0,0,0,0.5);margin-bottom:34px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.3);border-radius:30px;padding:8px 18px;font-size:13px;margin-bottom:22px;}
+  .hero-badge .stars{color:#ffc95c;letter-spacing:2px;}
+  @media (max-width:600px){ .hero-actions .btn-ghost{display:none;} .hero-inner{padding-bottom:110px;} }
+
+  /* strengths */
+  .strength-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .strength-card{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -26px rgba(36,49,42,0.25);}
+  .strength-card .ph{height:220px;}
+  .strength-body{padding:30px 28px 34px;}
+  .strength-num{font-family:var(--font-en);font-size:13px;letter-spacing:0.14em;color:var(--sage);margin-bottom:8px;}
+  .strength-big{font-size:clamp(26px,2.6vw,32px);font-weight:900;color:var(--green);line-height:1.35;margin-bottom:12px;}
+  .strength-big small{font-size:0.55em;color:var(--ink);font-weight:700;}
+  .strength-title{font-size:17px;font-weight:900;margin-bottom:10px;}
+  .strength-desc{font-size:14px;color:var(--ink-soft);line-height:1.85;}
+  @media (max-width:860px){ .strength-grid{grid-template-columns:1fr;} }
+
+  /* stats */
+  .stats{background:var(--green);color:#fff;padding:72px 0;}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .stat-num{font-family:var(--font-en);font-size:clamp(36px,4.4vw,54px);line-height:1;display:flex;align-items:baseline;justify-content:center;gap:4px;}
+  .stat-num .unit{font-size:0.38em;font-family:var(--font-jp);font-weight:700;}
+  .stat-label{margin-top:12px;font-size:13px;opacity:0.85;}
+  @media (max-width:860px){ .stat-row{grid-template-columns:repeat(2,1fr);gap:40px 16px;} }
+
+  /* course */
+  .course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:960px;margin:0 auto;}
+  .course-card{position:relative;background:var(--white);border-radius:22px;padding:44px 38px;box-shadow:0 20px 40px -28px rgba(36,49,42,0.22);display:flex;flex-direction:column;}
+  .course-card.is-featured{border:2px solid var(--green);background:linear-gradient(165deg,#fff 0%,var(--bg-2) 100%);}
+  .course-badge{position:absolute;top:-14px;left:36px;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:5px 16px;border-radius:20px;}
+  .course-target{font-size:13px;color:var(--sage);font-weight:700;margin-bottom:6px;}
+  .course-name{font-size:21px;font-weight:900;margin-bottom:18px;}
+  .course-price{font-family:var(--font-en);font-size:44px;color:var(--green);line-height:1.1;}
+  .course-price .yen{font-size:0.45em;color:var(--ink-soft);margin-left:4px;font-family:var(--font-jp);}
+  .course-period{display:inline-block;align-self:flex-start;margin:12px 0 22px;font-size:13px;font-weight:700;background:var(--sage-soft);color:var(--green);padding:5px 14px;border-radius:20px;}
+  .course-list{list-style:none;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:18px;flex-grow:1;}
+  .course-list li{padding-left:22px;position:relative;margin-bottom:6px;}
+  .course-list li::before{content:"";position:absolute;left:2px;top:.75em;width:10px;height:6px;border-left:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(-45deg);}
+  .course-cert{margin-top:18px;font-size:13px;font-weight:700;color:var(--green);}
+  .option-wrap{max-width:960px;margin:44px auto 0;background:var(--white);border-radius:22px;padding:34px 38px;box-shadow:0 20px 40px -30px rgba(36,49,42,0.2);}
+  .option-title{font-size:16px;font-weight:900;margin-bottom:16px;}
+  .option-table{width:100%;border-collapse:collapse;font-size:14px;}
+  .option-table th,.option-table td{padding:13px 8px;border-bottom:1px solid var(--line);text-align:left;font-weight:500;}
+  .option-table td{text-align:right;white-space:nowrap;font-family:var(--font-en);font-size:16px;color:var(--green);}
+  .option-table td small{font-family:var(--font-jp);font-size:12px;color:var(--ink-soft);margin-left:8px;}
+  .price-notes{max-width:960px;margin:22px auto 0;font-size:13px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 28px;}
+  .price-notes strong{color:var(--ink);}
+  @media (max-width:760px){ .course-grid{grid-template-columns:1fr;} .course-card{padding:40px 26px;} .option-wrap{padding:28px 22px;} }
+
+  /* flow */
+  .flow-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:flow;}
+  .flow-item{position:relative;background:var(--white);border-radius:18px;padding:30px 22px 28px;box-shadow:0 18px 36px -28px rgba(36,49,42,0.25);}
+  .flow-item:not(:last-child)::after{content:"";position:absolute;top:50%;right:-14px;width:10px;height:10px;border-top:2px solid var(--sage);border-right:2px solid var(--sage);transform:translateY(-50%) rotate(45deg);}
+  .flow-step{font-family:var(--font-en);font-size:12.5px;letter-spacing:0.16em;color:var(--sage);}
+  .flow-title{font-size:17px;font-weight:900;margin:8px 0 10px;color:var(--green);}
+  .flow-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.8;}
+  .trial-box{margin-top:48px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--green);color:#fff;border-radius:22px;padding:38px 44px;}
+  .trial-box h3{font-size:21px;font-weight:900;margin-bottom:10px;}
+  .trial-box dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:14px;opacity:0.95;}
+  .trial-box dt{font-weight:700;}
+  @media (max-width:960px){
+    .flow-list{grid-template-columns:1fr;gap:14px;}
+    .flow-item{display:grid;grid-template-columns:70px 1fr;gap:0 14px;padding:24px 22px;}
+    .flow-item .flow-step{grid-row:1/3;align-self:center;font-size:12px;line-height:1.5;}
+    .flow-title{margin:0 0 4px;}
+    .flow-item:not(:last-child)::after{top:auto;bottom:-13px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg);}
+    .trial-box{grid-template-columns:1fr;padding:32px 26px;}
+  }
+
+  /* teacher */
+  .teacher-wrap{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(36,49,42,0.3);background:var(--white);}
+  .teacher-photo{min-height:520px;}
+  .teacher-photo .ph{height:100%;}
+  .teacher-content{padding:58px 52px;display:flex;flex-direction:column;justify-content:center;}
+  .teacher-role{font-family:var(--font-en);font-size:14px;letter-spacing:0.16em;color:var(--sage);margin-bottom:12px;}
+  .teacher-name{font-size:25px;font-weight:900;margin-bottom:22px;}
+  .teacher-name small{font-size:14px;font-weight:500;color:var(--ink-soft);margin-left:10px;}
+  .teacher-bio{color:var(--ink-soft);font-size:15px;line-height:1.95;margin-bottom:26px;}
+  .teacher-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+  .teacher-tags span{font-size:12.5px;font-weight:700;background:var(--sage-soft);color:var(--green);padding:7px 15px;border-radius:20px;}
+  .teacher-motto{border-left:3px solid var(--green);padding-left:18px;}
+  .teacher-motto .label{display:block;font-family:var(--font-en);font-size:11.5px;letter-spacing:0.16em;color:var(--sage);margin-bottom:8px;}
+  .teacher-motto p{font-size:19px;font-weight:700;line-height:1.7;}
+  @media (max-width:860px){ .teacher-wrap{grid-template-columns:1fr;} .teacher-photo{min-height:360px;} .teacher-content{padding:42px 28px;} }
+
+  /* voice */
+  .voice-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .review-score{display:flex;align-items:center;gap:16px;background:var(--white);border-radius:18px;padding:18px 26px;box-shadow:0 16px 34px -26px rgba(36,49,42,0.3);}
+  .review-score .num{font-family:var(--font-en);font-size:44px;color:var(--green);line-height:1;}
+  .review-score .stars{color:#f4b63f;font-size:18px;letter-spacing:2px;}
+  .review-score small{display:block;font-size:12.5px;color:var(--ink-soft);}
+  .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .voice-card{background:var(--white);border-radius:18px;padding:34px 30px;box-shadow:0 20px 40px -28px rgba(36,49,42,0.2);}
+  .voice-card .stars{color:#f4b63f;letter-spacing:2px;margin-bottom:12px;}
+  .voice-text{font-size:14.5px;line-height:1.9;margin-bottom:22px;}
+  .voice-meta{font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;}
+  .voice-more{text-align:center;margin-top:40px;}
+  .voice-more a{color:var(--green);font-weight:700;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px;}
+  @media (max-width:860px){ .voice-grid{grid-template-columns:1fr;} }
+
+  /* faq */
+  .faq-list{max-width:860px;margin:0 auto;}
+  .faq-item{background:var(--white);border-radius:16px;margin-bottom:14px;box-shadow:0 14px 30px -26px rgba(36,49,42,0.3);}
+  .faq-item summary{list-style:none;cursor:pointer;padding:22px 56px 22px 26px;font-weight:700;font-size:15.5px;position:relative;display:flex;gap:14px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary .q{font-family:var(--font-en);color:var(--green);font-size:18px;line-height:1.5;}
+  .faq-item summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--sage);transition:transform .3s ease;}
+  .faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg);}
+  .faq-item .a{padding:0 26px 24px 58px;font-size:14.5px;color:var(--ink-soft);}
+  .faq-more{text-align:center;margin-top:34px;}
+  .faq-more a{color:var(--green);font-weight:700;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px;}
+
+  /* final */
+  .final{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);text-align:center;}
+  .final-title{font-size:clamp(28px,4.2vw,48px);font-weight:900;line-height:1.5;margin-bottom:20px;}
+  .final-sub{color:var(--ink-soft);font-size:15px;max-width:520px;margin:0 auto 44px;}
+  .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:980px;margin:0 auto;text-align:left;}
+  .final-card{background:var(--white);border-radius:22px;padding:38px 36px;box-shadow:0 30px 60px -30px rgba(36,49,42,0.28);}
+  .final-card .label{font-family:var(--font-en);font-size:12px;letter-spacing:0.16em;color:var(--sage);display:block;margin-bottom:10px;}
+  .final-tel{font-family:var(--font-en);font-size:clamp(28px,3.2vw,36px);color:var(--ink);display:block;line-height:1.3;}
+  .final-hours{font-size:13px;color:var(--ink-soft);margin:6px 0 24px;}
+  .final-card .btn-cta{width:100%;}
+  .final-trial{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;color:var(--ink-soft);margin-top:26px;border-top:1px solid var(--line);padding-top:20px;}
+  .final-trial dt{font-weight:700;color:var(--ink);}
+  .access dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;color:var(--ink-soft);margin-bottom:18px;}
+  .access dt{font-weight:700;color:var(--ink);}
+  .access iframe{display:block;width:100%;height:220px;border:0;border-radius:14px;}
+  @media (max-width:860px){ .final-grid{grid-template-columns:1fr;} .final-card{padding:32px 24px;} }
+
+  footer{background:var(--green-deep);color:rgba(255,255,255,0.85);padding:56px 0 110px;}
+  .footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+  .footer-logo strong{display:block;font-size:20px;font-weight:900;color:#fff;}
+  .footer-logo p{font-size:13px;margin-top:10px;line-height:1.9;}
+  .footer-links{display:grid;grid-template-columns:repeat(2,auto);gap:8px 36px;font-size:13.5px;}
+  .footer-links a:hover{color:#fff;}
+  .footer-copy{font-size:12px;opacity:0.6;margin-top:36px;text-align:center;}
+  @media (min-width:861px){ footer{padding-bottom:40px;} }
+
+  /* スマホ固定ボタン */
+  .sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:120;display:none;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);box-shadow:0 -6px 20px -10px rgba(36,49,42,0.3);}
+  .sp-bar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:30px;font-weight:700;font-size:14px;padding:13px 6px;}
+  .sp-bar .tel{border:1.5px solid var(--green);color:var(--green);}
+  .sp-bar .trial{background:var(--cta);color:#fff;}
+  @media (max-width:860px){ .sp-bar{display:grid;} }
+
+  .logo-row{flex-direction:row;align-items:center;gap:10px;}
+  .logo-row .logo-text{display:flex;flex-direction:column;line-height:1.3;}
+  .logo-mark{height:40px;width:auto;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));}
+  .renmei{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--ink-soft);}
+  .renmei img{height:56px;width:auto;}
+  @media (max-width:480px){ .logo-mark{height:32px;} }
+  .hero-media .ph img{object-position:center 30%;}
+  .nav-cta{white-space:nowrap;}
+  @media (max-width:480px){ .hero-media .ph img{object-position:62% 30%;} .logo-row .logo-text small{display:none;} .logo-row .logo-text strong{font-size:15px;} .logo-mark{height:28px;} }
+  /* NEWS（お知らせ・ブログの新着） */
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .news-col h3{display:flex;align-items:baseline;justify-content:space-between;font-size:20px;font-weight:900;padding-bottom:14px;border-bottom:2px solid var(--green);}
+  .news-col h3 a{font-size:13px;font-weight:700;color:var(--green);}
+  .news-list{list-style:none;}
+  .news-list a{display:block;padding:18px 2px;border-bottom:1px solid var(--line);transition:background .2s ease;}
+  .news-list a:hover{background:var(--white);}
+  .news-list time{display:block;font-family:var(--font-en);font-size:13px;color:var(--ink-soft);letter-spacing:.04em;}
+  .news-list span{font-weight:700;font-size:15px;line-height:1.7;}
+  @media (max-width:860px){ .news-grid{grid-template-columns:1fr;gap:48px;} }
+  .hero-kw{display:block;font-size:clamp(14px,1.4vw,17px);font-weight:700;letter-spacing:.14em;margin-bottom:18px;opacity:.95;}
+  /* ヒーロー（白ベース・写真は右） */
+  .hero.hero-light{height:auto;min-height:0;display:block;padding:150px 0 90px;background:linear-gradient(115deg,#ffffff 0%,#ffffff 45%,var(--bg-2) 100%);overflow:hidden;}
+  .hero-light-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .hero-light .hero-title{color:var(--ink);text-shadow:none;font-size:clamp(32px,4.6vw,60px);}
+  .hero-light .hero-kw{color:var(--green);opacity:1;}
+  .hero-light .hero-sub{color:var(--ink-soft);text-shadow:none;}
+  .hero-light .hero-badge{background:var(--white);border-color:var(--line);color:var(--ink);backdrop-filter:none;box-shadow:0 6px 20px -12px rgba(36,49,42,.35);}
+  .hero-light .btn-ghost{color:var(--green);}
+  .hero-visual{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:470/526;box-shadow:0 30px 60px -30px rgba(36,49,42,.45);}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;}
+  .hero-visual::after{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+  @media (max-width:860px){ .hero.hero-light{padding:110px 0 64px;} .hero-light-inner{grid-template-columns:1fr;gap:32px;} .hero-visual{order:-1;aspect-ratio:4/3;} .hero-visual img{object-position:center 20%;} .hero-light .hero-actions .btn-ghost{display:inline-flex;} }
+  .mock-note{position:fixed;left:16px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;background:#fff8e6;border:1px solid #f1dfae;color:#7a5b12;font-size:12px;padding:14px 6px;border-radius:10px;z-index:130;letter-spacing:0.1em;}
+  @media (max-width:860px){ .mock-note{top:auto;bottom:84px;left:12px;transform:none;writing-mode:horizontal-tb;padding:6px 12px;font-size:11px;} }
+.hero-slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;} .hero-slides img.is-active{opacity:1;}
+@media (prefers-reduced-motion:reduce){ .hero-slides img{transition:none;} }
+/* ヒーロー：画面いっぱいの写真 */
+.hero.hero-full{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;padding:120px 0 80px;background:#fff;}
+.hero-full .hero-light-inner{display:block;position:relative;z-index:2;}
+.hero-full .hero-copy{max-width:560px;}
+.hero-full .hero-visual{position:absolute;inset:0;z-index:0;border-radius:0;aspect-ratio:auto;box-shadow:none;order:0;}
+.hero-full .hero-visual::after{border-radius:0;box-shadow:none;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 32%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 72%);}
+.hero-full .hero-visual img{object-position:var(--pos,50% 22%);}
+@media (max-width:860px){
+ .hero.hero-full{display:block;min-height:0;padding:0 0 56px;}
+ .hero-full .hero-visual{position:relative;inset:auto;aspect-ratio:4/3;margin-bottom:28px;}
+ .hero-full .hero-visual::after{background:linear-gradient(180deg,rgba(255,255,255,0) 70%,#fff 100%);}
+ .hero-full .hero-light-inner{padding-top:0;}
+ .hero-full{padding-top:64px !important;}
+}
+</style>
+</head>
+<body>
+
+  <div class="mock-note">デザイン案（確認用）</div>
+
+  <header class="site-header scrolled is-solid" id="siteHeader">
+    <div class="container">
+      <a href="#" class="logo logo-row"><img src="img/logo-mark.png" alt="" class="logo-mark"><span class="logo-text"><small>横浜・井土ヶ谷の整体学校</small><strong>こりもみ整体スクール</strong></span></a>
+      <nav class="nav-links">
+        <a href="#strength">選ばれる理由</a>
+        <a href="#course">コース・学費</a>
+        <a href="#flow">入校までの流れ</a>
+        <a href="#teacher">講師紹介</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact" class="nav-cta">無料体験学習</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+<section class="hero hero-light hero-full">
+    <div class="hero-visual hero-slides"><img src="img/gen-hero-03.jpg" alt="背中に手を当てる整体の手技" class="is-active"></div>
+    <div class="container hero-light-inner">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="stars">★★★★★</span>Googleクチコミ 4.9</div>
+        <h1 class="hero-title"><span class="hero-kw">横浜・井土ヶ谷の整体スクール</span>手に職を、<br>一生ものの技術を。</h1>
+        <p class="hero-sub">横浜・井土ヶ谷の整体スクール。現役の整体院長が少人数で直接指導し、未経験から最短半年で、プロの整体師・独立開業を目指せます。</p>
+        <div class="hero-actions">
+        <a href="#contact" class="btn-cta">無料体験学習を申し込む</a>
+        <a href="#course" class="btn-ghost">コースと学費を見る</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRENGTH -->
+  <section id="strength">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">01 / Reason</div>
+        <h2 class="sec-heading">こりもみ整体スクールが<br>選ばれる、3つの理由。</h2>
+      </div>
+      <div class="strength-grid">
+        <div class="strength-card reveal" style="--rd:.05s;">
+          <div class="ph"><img src="img/gen-reason-01-fee.jpg" alt="学科の授業の様子"></div>
+          <div class="strength-body">
+            <div class="strength-num">REASON 01</div>
+            <div class="strength-big">学費は約<span>1/5</span><small>　21万円〜</small></div>
+            <div class="strength-title">無駄をはぶいた、実践的なカリキュラム</div>
+            <p class="strength-desc">大きな校舎や広告にお金をかけない分、学費を一般的なスクールの約1/5に。分割払いにも対応しています。</p>
+          </div>
+        </div>
+        <div class="strength-card reveal" style="--rd:.15s;">
+          <div class="ph"><img src="img/gen-reason-02-small-class.jpg" alt="少人数で実技を教わる様子"></div>
+          <div class="strength-body">
+            <div class="strength-num">REASON 02</div>
+            <div class="strength-big">2〜8名<small>　の少人数制</small></div>
+            <div class="strength-title">代表から直接、手取り足取り</div>
+            <p class="strength-desc">現役の整体院長が一人ひとりの手の使い方まで直接指導。授業は週3回、ご自身のペースで通えます。</p>
+          </div>
+        </div>
+        <div class="strength-card reveal" style="--rd:.25s;">
+          <div class="ph"><img src="img/gen-reason-03-pro.jpg" alt="整体師としてデビューした卒業生"></div>
+          <div class="strength-body">
+            <div class="strength-num">REASON 03</div>
+            <div class="strength-big">半年<small>　でプロ・独立開業へ</small></div>
+            <div class="strength-title">卒業後すぐに、現場で通用する技術を</div>
+            <p class="strength-desc">最短6ヶ月で整体師の認定を取得。就職はもちろん、出張・自宅・店舗での独立開業までサポートします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="container">
+      <div class="stat-row">
+        <div class="reveal" style="--rd:.05s;">
+          <div class="stat-num"><span class="cnt" data-to="4.9" data-dec="1">4.9</span></div>
+          <div class="stat-label">Googleクチコミ評価</div>
+        </div>
+        <div class="reveal" style="--rd:.12s;">
+          <div class="stat-num"><span class="cnt" data-to="6">6</span><span class="unit">ヶ月</span></div>
+          <div class="stat-label">最短の受講期間</div>
+        </div>
+        <div class="reveal" style="--rd:.19s;">
+          <div class="stat-num"><span class="cnt" data-to="8">8</span><span class="unit">名まで</span></div>
+          <div class="stat-label">1クラスの人数</div>
+        </div>
+        <div class="reveal" style="--rd:.26s;">
+          <div class="stat-num"><span class="cnt" data-to="0">0</span><span class="unit">円</span></div>
+          <div class="stat-label">卒業後の連盟年会費（永年）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSE -->
+  <section class="sec-alt" id="course">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">02 / Course &amp; Fee</div>
+        <h2 class="sec-heading">目標に合わせて選べる、<br>2つのコースと学費。</h2>
+        <p class="sec-lead">学費のほかにかかる費用は、卒業試験料と認定証の発行料です。分割払いにも対応しています。</p>
+      </div>
+      <div class="course-grid">
+        <div class="course-card reveal" style="--rd:.05s;">
+          <div class="course-target">整体院・リラクゼーションサロンへの就職を目指す方に</div>
+          <div class="course-name">整体師養成コース</div>
+          <div class="course-price">210,000<span class="yen">円</span></div>
+          <span class="course-period">期間 6ヶ月</span>
+          <ul class="course-list">
+            <li>学科：解剖学・東洋医学</li>
+            <li>初級整体（うつ伏せ）：股関節・骨盤の検査と矯正</li>
+            <li>標準整体（仰向け）：頸椎矯正・顔面矯正・腹部調整</li>
+            <li>整形外科的検査法・整体教養学</li>
+          </ul>
+          <div class="course-cert">取得資格：整体師 認定証</div>
+        </div>
+        <div class="course-card is-featured reveal" style="--rd:.15s;">
+          <span class="course-badge">独立開業を目指すなら</span>
+          <div class="course-target">独立開業・後進の指導まで目指す方に</div>
+          <div class="course-name">プロ整体療術師養成コース</div>
+          <div class="course-price">290,000<span class="yen">円</span></div>
+          <span class="course-period">期間 9ヶ月</span>
+          <ul class="course-list">
+            <li>整体師養成コースの全内容</li>
+            <li>症状別の施術法：首肩こり・腰痛・背部痛</li>
+            <li>症状別の施術法：股関節痛・膝痛・五十肩</li>
+            <li>独立開業・後進の指導を目指せる技術</li>
+          </ul>
+          <div class="course-cert">取得資格：整体療術師 認定証</div>
+        </div>
+      </div>
+
+      <div class="option-wrap reveal">
+        <div class="option-title">スキルアップ講座（基本コースと組み合わせて受講できます）</div>
+        <table class="option-table">
+          <tr><th>各症状別施術法</th><td>80,000円<small>3ヶ月</small></td></tr>
+          <tr><th>リフレクソロジー（JKF式）</th><td>60,000円<small>3ヶ月</small></td></tr>
+          <tr><th>浸透肘療法</th><td>80,000円<small>3ヶ月</small></td></tr>
+        </table>
+      </div>
+      <div class="price-notes reveal">
+        <span><strong>卒業試験料</strong> 10,000円</span>
+        <span><strong>認定証発行料</strong> 5,000円</span>
+        <span><strong>卒業後の復習</strong> 月5,000円／1回2,000円</span>
+        <span><strong>分割払い</strong> スルガ銀行の学費ローンに対応</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">03 / Flow</div>
+        <h2 class="sec-heading">体験学習から、<br>卒業・開業までの流れ。</h2>
+        <p class="sec-lead">説明会で入校を迫ることは一切ありません。まずはお気軽に、体験学習で実際の授業の雰囲気を感じてください。</p>
+      </div>
+      <ol class="flow-list">
+        <li class="flow-item reveal" style="--rd:.05s;"><span class="flow-step">STEP 01</span><div><div class="flow-title">体験学習のお申し込み</div><p class="flow-desc">お電話またはフォームから、ご希望の曜日をお知らせください。</p></div></li>
+        <li class="flow-item reveal" style="--rd:.1s;"><span class="flow-step">STEP 02</span><div><div class="flow-title">無料体験学習</div><p class="flow-desc">実際に整体を受けていただき、施術も体験。入校の勧誘はありません。</p></div></li>
+        <li class="flow-item reveal" style="--rd:.15s;"><span class="flow-step">STEP 03</span><div><div class="flow-title">入校</div><p class="flow-desc">入学時期は自由。思い立ったときから、いつでも始められます。</p></div></li>
+        <li class="flow-item reveal" style="--rd:.2s;"><span class="flow-step">STEP 04</span><div><div class="flow-title">授業・実技練習</div><p class="flow-desc">週3回の授業を、ご自身のペースで。期間の延長も可能です。</p></div></li>
+        <li class="flow-item reveal" style="--rd:.25s;"><span class="flow-step">STEP 05</span><div><div class="flow-title">卒業・就職／開業</div><p class="flow-desc">卒業試験に合格すると認定証を発行。卒業後の復習・開業相談にも対応します。</p></div></li>
+      </ol>
+      <div class="trial-box reveal">
+        <div>
+          <h3>無料体験学習を実施しています</h3>
+          <dl>
+            <dt>水・金曜日</dt><dd>10:00〜13:00</dd>
+            <dt>日曜日</dt><dd>9:30〜12:30</dd>
+            <dt>持ち物</dt><dd>内履き・タオル1枚</dd>
+          </dl>
+        </div>
+        <a href="#contact" class="btn-cta">体験学習を申し込む</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER -->
+  <section class="sec-alt" id="teacher">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">04 / Teacher</div>
+        <h2 class="sec-heading">現役の整体院長が、<br>直接お教えします。</h2>
+      </div>
+      <div class="teacher-wrap reveal">
+        <div class="teacher-photo"><div class="ph"><img src="img/gen-teacher-treatment.jpg" alt="施術をするこりもみ整体スクール代表 山岸" style="object-position:center 20%;"></div></div>
+        <div class="teacher-content">
+          <div class="teacher-role">PRINCIPAL</div>
+          <div class="teacher-name">山岸<small>こりもみ整体スクール 代表／整体院こりもみはんど 院長</small></div>
+          <p class="teacher-bio">会社員から整体師に転身し、横浜・井土ヶ谷で整体院を開業。現場で積み重ねてきた経験をもとに、オステオパシー・カイロプラクティック・リフレクソロジー・経絡療法などを組み合わせた「こりもみ整体法」を確立しました。力ではなく技術で行う整体なので、女性や年齢を重ねた方でも、一生続けられる仕事になります。</p>
+          <div class="teacher-tags"><span>脱サラ独立</span><span>整体院 院長</span><span>日本健康整体普及連盟 認定</span></div>
+          <div class="renmei"><img src="img/renmei.png" alt="日本健康整体普及連盟 公認"><span>日本健康整体普及連盟 公認スクール</span></div>
+          <div class="teacher-motto">
+            <span class="label">MESSAGE</span>
+            <p>誰かの役に立ちたい。<br>その想いを、本物の技術に。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section id="voice">
+    <div class="container">
+      <div class="sec-head voice-head reveal">
+        <div>
+          <div class="eyebrow">05 / Voice</div>
+          <h2 class="sec-heading">生徒さんの声</h2>
+        </div>
+        <div class="review-score">
+          <div class="num">4.9</div>
+          <div><span class="stars">★★★★★</span><small>Googleクチコミ（27件）</small></div>
+        </div>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card reveal" style="--rd:.05s;">
+          <div class="stars">★★★★★</div>
+          <p class="voice-text">（掲載するクチコミは、先生と相談のうえGoogleクチコミから選ばせていただきます）</p>
+          <div class="voice-meta">Googleクチコミより</div>
+        </div>
+        <div class="voice-card reveal" style="--rd:.15s;">
+          <div class="stars">★★★★★</div>
+          <p class="voice-text">（掲載するクチコミは、先生と相談のうえGoogleクチコミから選ばせていただきます）</p>
+          <div class="voice-meta">Googleクチコミより</div>
+        </div>
+        <div class="voice-card reveal" style="--rd:.25s;">
+          <div class="stars">★★★★★</div>
+          <p class="voice-text">（掲載するクチコミは、先生と相談のうえGoogleクチコミから選ばせていただきます）</p>
+          <div class="voice-meta">Googleクチコミより</div>
+        </div>
+      </div>
+      <div class="voice-more"><a href="#">Googleマップでクチコミをすべて見る</a></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">News</div>
+        <h2 class="sec-heading">お知らせ・ブログ</h2>
+      </div>
+      <div class="news-grid reveal">
+        <div class="news-col">
+          <h3>お知らせ<a href="#">一覧を見る</a></h3>
+          <ul class="news-list">
+            <li><a href="#"><time>2026.12.05</time><span>【2027年1月生・募集中】未経験から半年でプロの整体師へ！無料体験学習受付中</span></a></li>
+            <li><a href="#"><time>2025.01.21</time><span>体験学習から入校迄…</span></a></li>
+            <li><a href="#"><time>2025.01.05</time><span>新年あけましておめでとうございます。</span></a></li>
+          </ul>
+        </div>
+        <div class="news-col">
+          <h3>ブログ</h3>
+          <ul class="news-list">
+            <li><a href="#"><time>2026.12.08</time><span>整体スクールの選び方で失敗しない5つのポイント｜開業20年の講師が正直に教えます</span></a></li>
+            <li><a href="#"><time>2026.12.05</time><span>整体の資格を取った後の働き方は？サロン就職から自宅開業までのステップ</span></a></li>
+            <li><a href="#"><time>2022.12.22</time><span>整体師になろう！</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec-alt" id="faq">
+    <div class="container">
+      <div class="sec-head reveal" style="text-align:center;">
+        <div class="eyebrow" style="justify-content:center;">06 / Q&amp;A</div>
+        <h2 class="sec-heading">よくあるご質問</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary><span class="q">Q</span>体力に自信がない女性や、定年前の年齢でも大丈夫ですか？</summary><p class="a">30分ほど続けて歩ける方なら大丈夫です。力ではなく技術で行う整体なので、女性の方も多く学ばれています。70代で入校された方もいらっしゃいます。</p></details>
+        <details class="faq-item"><summary><span class="q">Q</span>入学の時期は決まっていますか？</summary><p class="a">決まっていません。いつからでも入校できます。</p></details>
+        <details class="faq-item"><summary><span class="q">Q</span>期間内に終わらなかった場合は延長できますか？</summary><p class="a">はい、月5,000円で受講期間を延長できます。</p></details>
+        <details class="faq-item"><summary><span class="q">Q</span>卒業するとどんな資格がもらえますか？</summary><p class="a">卒業試験に合格すると、コースに応じて「整体師」または「整体療術師」の認定証を発行し、日本健康整体普及連盟に登録されます。連盟の年会費は永年無料です。</p></details>
+      </div>
+      <div class="faq-more reveal"><a href="#">よくあるご質問をすべて見る</a></div>
+    </div>
+  </section>
+
+  <!-- CONTACT / ACCESS -->
+  <section class="final" id="contact">
+    <div class="container">
+      <div class="eyebrow reveal" style="justify-content:center;">07 / Contact</div>
+      <h2 class="final-title reveal">まずは、無料の体験学習へ。</h2>
+      <p class="final-sub reveal">実際の授業を体験して、ご自身に合うかどうかを確かめてください。ご質問だけのお問い合わせも大歓迎です。</p>
+      <div class="final-grid">
+        <div class="final-card reveal" style="--rd:.05s;">
+          <span class="label">TEL</span>
+          <a href="tel:07014213737" class="final-tel">070-1421-3737</a>
+          <p class="final-hours">受付 10:00〜19:00（月曜日を除く）</p>
+          <a href="#" class="btn-cta">フォームで申し込む</a>
+          <dl class="final-trial">
+            <dt>体験学習</dt><dd>水・金曜日 10:00〜13:00／日曜日 9:30〜12:30</dd>
+            <dt>持ち物</dt><dd>内履き・タオル1枚</dd>
+          </dl>
+        </div>
+        <div class="final-card access reveal" style="--rd:.15s;" id="access">
+          <span class="label">ACCESS</span>
+          <dl>
+            <dt>住所</dt><dd>〒232-0053 神奈川県横浜市南区井土ケ谷下町47-5 ライオンズマンション井土ヶ谷第六 1F</dd>
+            <dt>最寄駅</dt><dd>京急線「井土ヶ谷駅」より徒歩3分</dd>
+          </dl>
+          <iframe src="https://www.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E5%8D%97%E5%8C%BA%E4%BA%95%E5%9C%9F%E3%82%B1%E8%B0%B7%E4%B8%8B%E7%94%BA47-5&output=embed" loading="lazy" title="こりもみ整体スクールの地図"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <strong>こりもみ整体スクール</strong>
+          <p>〒232-0053 神奈川県横浜市南区井土ケ谷下町47-5<br>ライオンズマンション井土ヶ谷第六 1F<br>TEL 070-1421-3737</p>
+        </div>
+        <nav class="footer-links">
+          <a href="#">トップページ</a>
+          <a href="#">スクール代表挨拶</a>
+          <a href="#">カリキュラム料金</a>
+          <a href="#">スクールの選び方</a>
+          <a href="#">独立開業を目指す方</a>
+          <a href="#">よくあるご質問</a>
+          <a href="#">アクセス</a>
+          <a href="#">体験学習のご予約・お問い合わせ</a>
+        </nav>
+      </div>
+      <p class="footer-copy">&copy; こりもみ整体スクール</p>
+    </div>
+  </footer>
+
+  <div class="sp-bar">
+    <a href="tel:07014213737" class="tel">電話する</a>
+    <a href="#contact" class="trial">無料体験学習を申し込む</a>
+  </div>
+
+<script>
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    if (!header.classList.contains('is-solid')) header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      cio.unobserve(entry.target);
+      var el = entry.target, to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10);
+      var dur = 1600, start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur), eased = 1 - Math.pow(1 - p, 5);
+        el.textContent = (eased * to).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold:0.4 });
+  document.querySelectorAll('.cnt').forEach(function(el){ cio.observe(el); });
+  (function(){
+    var box = document.querySelector(".hero-slides"); if (!box) return;
+    var imgs = box.querySelectorAll("img"); if (imgs.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var i = 0;
+    setInterval(function(){ imgs[i].classList.remove("is-active"); i = (i + 1) % imgs.length; imgs[i].classList.add("is-active"); }, 5000);
+  })();
+</script>
+</body>
+</html>
