@@ -407,7 +407,7 @@ const SITE={
 const T='<span class="kari">確認中</span>';
 const telA=k=>`<a href="tel:${SITE.tel[k].replace(/-/g,'')}">${SITE.tel[k]}</a>`;
 const offices=[
-{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'愛媛県新居浜市若水町1-9-19',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'../images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'../images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
 {id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'〒522-0056 滋賀県彦根市開出今町1733-5 リバノースビルⅢ 108号室',mapQ:'滋賀県彦根市開出今町1733-5',tel:'hikone',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',layout:'b',img:'../images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/^〒\S+\s/,''));
 document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
