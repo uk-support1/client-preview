@@ -233,7 +233,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 </style>
 </head>
 <body>
-<div class="notice">【作業中・社内確認用】フォーム・地図・チラシの内容を反映中の版です。青い点線の「仮」「確認中」マークと写真は、今後いただく情報・写真で差し替えます。</div>
+<div class="notice">【作業中・社内確認用】フォーム・地図・チラシの内容を反映中の版です。</div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="../logo.png" alt="よりみち YORIMICHI 就労継続支援B型事業所" width="900" height="619"></a>
 <a class="hd-cta" href="#contact">見学・相談</a>
@@ -407,7 +407,7 @@ const SITE={
 const T='<span class="kari">確認中</span>';
 const telA=k=>`<a href="tel:${SITE.tel[k].replace(/-/g,'')}">${SITE.tel[k]}</a>`;
 const offices=[
-{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'../images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',pin:'33.966313,133.277313',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'../images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
 {id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'〒522-0056 滋賀県彦根市開出今町1733-5 リバノースビルⅢ 108号室',mapQ:'滋賀県彦根市開出今町1733-5',tel:'hikone',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',layout:'b',img:'../images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/^〒\S+\s/,''));
 document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
@@ -456,7 +456,7 @@ if(!SITE.showPrep)works.splice(works.findIndex(w=>w.name.includes('仕込み')),
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div>${SITE.officeLogo[o.id]?`<img src="${SITE.officeLogo[o.id]}" alt="${o.short}のロゴ" style="height:110px;width:auto;display:block;margin:4px 0 8px">`:''}<h1>${o.short}</h1><p>${o.pref}・2027年2月1日 開所予定</p></div></div>
 <section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div>${o.layout==='a'?`<p>${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p>`:''}<p class="tbd" style="font-size:15px">事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
 ${o.layout==='b'?layoutB(o):layoutA(o)}
-<section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.mapQ)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(o.mapQ)}&t=m&z=17&hl=ja&iwloc=near&output=embed" title="${o.short}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>`;
+<section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.mapQ)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(o.pin||o.mapQ)}&t=m&z=17&hl=ja&iwloc=near&output=embed" title="${o.short}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
 document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['代表者',T],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所',''+SITE.niihamaName+' 新居浜（愛媛県新居浜市）<br>よりみち 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
 const steps=[['お問い合わせ','お電話またはフォームからご連絡ください。ご本人・ご家族・支援者の方、どなたからでも大丈夫です。'],['見学・体験','事業所の雰囲気を実際に見ていただけます。体験利用の可否は確認中です。'],['受給者証の申請','お住まいの市町村の窓口で、障害福祉サービス受給者証を申請します。手続きの進め方をご案内します。'],['ご契約','サービス内容をご説明し、納得いただいたうえで契約します。'],['利用開始','通う日数や時間を相談しながら、無理のないペースでスタートします。']];
