@@ -101,6 +101,17 @@ nav a.cta{background:var(--grad);color:var(--ongrad)}
 @keyframes up{to{opacity:1;transform:none}}
 @media(max-width:860px){.hero{height:min(90svh,780px);min-height:600px}.hero .slide img{object-position:70% 30%;transform-origin:70% 30%}.hero .veil{background:linear-gradient(0deg,rgba(var(--tint),.72),rgba(var(--tint),.45) 45%,rgba(var(--tint),0) 70%);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 72%);mask-image:linear-gradient(0deg,#000 40%,transparent 72%)}.hero .shade{background:linear-gradient(0deg,rgba(var(--tint),.4),transparent 60%)}.hero .copy{justify-content:flex-end;padding:0 max(5vw,18px) 64px;max-width:none}.hero .eyebrow{letter-spacing:.16em;font-size:12px;margin-bottom:12px}.hero .en{margin-bottom:14px}.hero .lead{font-size:15px;line-height:1.85;margin-bottom:20px}.hero .dots{bottom:24px;left:max(5vw,18px)}}
 @media(prefers-reduced-motion:reduce){.hero .slide.on img,.hero .dots i.on::after,.hero .in-anim>*{animation:none;opacity:1;transform:none}.hero .slide{transition:none}}
+/* 修正1回目（12/18 上原さん）：ヒーローが暗く見えるため、左側の重ねを茶色からクリーム色に変え、文字を濃い茶色にして明るい印象にする */
+.hero{color:#3a2412;background:#fff6df}
+.hero .veil{-webkit-backdrop-filter:blur(10px) saturate(1.1) brightness(1.08);backdrop-filter:blur(10px) saturate(1.1) brightness(1.08);background:linear-gradient(90deg,rgba(255,250,238,.88),rgba(255,247,228,.7) 38%,rgba(255,247,228,0) 64%)}
+.hero .shade{background:linear-gradient(90deg,rgba(255,236,190,.35),transparent 55%)}
+.hero h1{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hero h1 em{background:linear-gradient(100deg,#f5820f,#e8661a 60%,#d9530f);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.hero .eyebrow,.hero .en,.hero .lead{opacity:1;color:#5a3a1e}
+.hero .eyebrow::before{background:linear-gradient(90deg,#ffa94d,#ff8a1f)}
+.hero .dots i{background:rgba(90,58,30,.2)}
+.hero .dots i.on::after{background:#ff8a1f}
+@media(max-width:860px){.hero .veil{background:linear-gradient(0deg,rgba(255,250,238,.92),rgba(255,247,228,.75) 48%,rgba(255,247,228,0) 72%)}.hero .shade{background:linear-gradient(0deg,rgba(255,236,190,.35),transparent 60%)}}
 .cap{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#5b5260;font-size:12px;border-radius:999px;padding:3px 10px}
 .imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
 .imgf img{display:block;width:100%;height:100%;object-fit:cover}
