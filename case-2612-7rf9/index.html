@@ -66,6 +66,23 @@ nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15px;
 nav a:hover{background:var(--sunpale)}
 nav a[aria-current=page]{background:var(--sunpale);color:var(--pur);box-shadow:inset 0 -3px 0 var(--sun)}
 nav a.cta{background:var(--grad);color:var(--ongrad)}
+/* スマホのナビ：ロゴ＋お問い合わせ＋メニューボタン。メニューは開閉式（12/18 上原さん指摘） */
+.menu-btn,.hd-cta{display:none}
+@media(max-width:860px){
+.hd{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
+.logo img{height:52px}
+.hd-cta{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--grad);color:var(--ongrad);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;flex:none;padding:0;color:var(--ink);font:700 10px/1 "Noto Sans JP",sans-serif}
+.menu-btn i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:3px solid var(--sun);box-shadow:0 12px 24px rgba(43,36,32,.12);padding:8px max(5vw,16px) 16px}
+nav.is-open{display:flex}
+nav a{min-height:52px;padding:12px 8px;border-radius:0;border-bottom:1px solid var(--line);font-size:17px}
+nav a:last-child{border-bottom:0;margin-top:12px;justify-content:center;border-radius:999px}
+header{position:sticky}
+}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #2b2420;background:#fff;color:#2b2420;font-size:16px;cursor:pointer}
 .btn.p{background:var(--grad);border:0;color:var(--ongrad);box-shadow:0 4px 0 var(--btnsh)}
 .btn:hover{transform:translateY(-1px)}
@@ -200,13 +217,15 @@ footer a{color:#f3ece2}
 @media(max-width:860px){.ft{grid-template-columns:minmax(0,1fr)}}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 @media(prefers-reduced-motion:no-preference){.lamp{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}}
-@media(max-width:600px){body{font-size:16px}nav{margin-left:0}nav a{padding:8px 10px;font-size:14px}.steps li{grid-template-columns:46px minmax(0,1fr);gap:12px}.num{width:42px;height:42px;font-size:18px}dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:10px}}
+@media(max-width:600px){body{font-size:16px}.steps li{grid-template-columns:46px minmax(0,1fr);gap:12px}.num{width:42px;height:42px;font-size:18px}dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
 <div class="notice">お客様確認用（12/18更新）です。青い点線の「仮」「確認中」マークと写真は、今後いただく情報・写真で差し替えます。</div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="logo.png" alt="よりみち YORIMICHI 就労継続支援B型事業所" width="900" height="619"></a>
+<a class="hd-cta" href="#contact">見学・相談</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く"><i></i><i></i><i></i></button>
 <nav id="nav" aria-label="メインメニュー">
 <a href="#home">ホーム</a><a href="#about">法人紹介・特徴</a><a href="#niihama">新居浜事業所</a><a href="#hikone">彦根事業所</a><a href="#contact" class="cta">お問い合わせ</a>
 </nav></div></header>
@@ -411,7 +430,8 @@ document.querySelectorAll('[data-tel-text]').forEach(e=>e.textContent=SITE.tel[e
 document.querySelectorAll('[data-hours]').forEach(e=>e.textContent=SITE.hours);
 document.getElementById('sns').innerHTML=SITE.sns.map(x=>x.url?`<li><a href="${x.url}" target="_blank" rel="noopener">${x.name}${x.label?`（${x.label}）`:''}</a></li>`:`<li style="color:#b9ad9f">${x.name}（準備中）</li>`).join('');
 const pages=['home','about','niihama','hikone','contact'];
-const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+const mb=document.querySelector('.menu-btn'),nv=document.getElementById('nav');const setMenu=o=>{nv.classList.toggle('is-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')};mb.addEventListener('click',()=>setMenu(!nv.classList.contains('is-open')));document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const show=()=>{setMenu(false);const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',show);show();
 const f=document.getElementById('f'),sent=document.getElementById('sent'),err=document.getElementById('f-err');
 f.addEventListener('submit',e=>{e.preventDefault();const miss=[];if(!document.getElementById('f-who').value)miss.push('ご相談者さま');if(!['f-n','f-h','f-u'].some(i=>document.getElementById(i).checked))miss.push('ご希望の事業所');if(!document.getElementById('f-name').value.trim())miss.push('お名前');const m=document.getElementById('f-mail');if(!m.value.trim()||!m.checkValidity())miss.push('メールアドレス');if(miss.length){err.textContent=miss.join('、')+' を入力してください。';return}err.textContent='';f.style.display='none';sent.classList.add('on')});
