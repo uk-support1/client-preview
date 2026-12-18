@@ -135,6 +135,8 @@ header{position:sticky}
 .hero .en{font:italic 500 clamp(22px,2.4vw,30px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;opacity:.95;margin-bottom:22px}
 .hero .lead{font-family:"Shippori Mincho B1",serif;font-size:17px;font-weight:600;line-height:1.95;max-width:30em;margin-bottom:26px;opacity:.95}
 .hero .open{align-self:flex-start}
+.pills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px;padding:0}.pills li{background:#fff;color:#c2560f;border:2px solid #ffb35c;border-radius:999px;padding:5px 14px;font:700 15px/1.4 "Noto Sans JP",sans-serif}
+@media(max-width:860px){.pills{margin:-4px 0 16px}.pills li{font-size:13px;padding:4px 11px}}
 .hero .kari{background:rgba(255,255,255,.9)}
 .hero .cap{z-index:2}
 .hero .dots{position:absolute;z-index:2;left:max(6vw,20px);bottom:26px;display:flex;gap:8px}
@@ -225,7 +227,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 </style>
 </head>
 <body>
-<div class="notice">【作業中・社内確認用】フォーム・地図・プライバシーポリシーを追加中の版です。青い点線の「仮」「確認中」マークと写真は、今後いただく情報・写真で差し替えます。</div>
+<div class="notice">【作業中・社内確認用】フォーム・地図・チラシの内容を反映中の版です。青い点線の「仮」「確認中」マークと写真は、今後いただく情報・写真で差し替えます。</div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="../logo.png" alt="よりみち YORIMICHI 就労継続支援B型事業所" width="900" height="619"></a>
 <a class="hd-cta" href="#contact">見学・相談</a>
@@ -249,7 +251,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <p class="eyebrow">YORIMICHI　就労継続支援B型事業所</p>
 <h1><span>すべての人に、</span><span><em>希望</em>を。</span></h1>
 <p class="en">Hope for everyone.</p>
-<p class="lead">人生の途中で、少し立ち止まれる場所。<span class="kari">仮コピー</span><br>愛媛県新居浜市と滋賀県彦根市に、2027年2月1日開所予定。自分に合った仕事やペースを、ここで一緒に見つけませんか。</p>
+<p class="lead">それぞれのペースで、働く力と自信を育む場所。<br>愛媛県新居浜市と滋賀県彦根市に、2027年2月1日開所予定。自分の「できる」を、ここで一緒に見つけませんか。</p>
+<ul class="pills"><li>1日30分からで大丈夫</li><li>送迎あり</li><li>昼食サービスあり</li></ul>
 <div class="row"><a class="btn p" href="#contact">見学・相談のお問い合わせ</a></div>
 </div>
 <div class="dots" aria-hidden="true"></div>
@@ -398,24 +401,24 @@ document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="car
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
-const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['開所日',T],['作業内容','動画編集、ECサイト運営、軽作業、施設外作業（清掃など）<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
+const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['開所日',T],['作業内容','動画編集、ECサイト運営、封入作業、清掃など<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
 /* 作業内容。写真は images/works/（ゆう君が作ったイメージ写真。実際の写真が届いたら差し替え） */
 const KARI_IMG='イメージ写真';
 const works=[
- {name:'動画編集',tag:'クリエイティブ',short:'パソコンを使って、動画のカットや文字入れなどを行います。',
-  long:'パソコンと編集ソフトを使って、動画の不要な部分を切ったり、文字や音楽を入れたりする作業です。はじめての方も、基本の操作から少しずつ覚えていけます。',
+ {name:'動画編集',tag:'クリエイティブ',short:'動画の企画・編集や、SNS向けコンテンツの制作などを行います。',
+  long:'動画の企画や編集、SNS向けのコンテンツ制作などを行います。パソコンと編集ソフトを使って、動画の不要な部分を切ったり、文字や音楽を入れたりします。はじめての方も、基本の操作から少しずつ覚えていけます。',
   skills:['パソコンの基本操作','編集ソフトの使い方','完成まで仕上げる集中力'],who:'パソコンに興味がある方、コツコツ作ることが好きな方に',
   imgs:['../images/works/video1.jpg','../images/works/video2.jpg','../images/works/video3.jpg']},
- {name:'ECサイト運営',tag:'ネット販売',short:'ネットショップに載せる商品の撮影や、商品ページの作成、発送の準備をします。',
-  long:'インターネットで商品を販売するお手伝いです。商品の写真を撮る、説明文を入力する、注文が入った商品を梱包するなど、作業はいくつかに分かれているので、得意なところから始められます。',
+ {name:'ECサイト運営',tag:'ネット販売',short:'ネットショップへの出品、商品管理、データ入力などを行います。',
+  long:'ネットショップへの出品、商品管理、データ入力などを行います。商品の写真を撮る、説明文を入力する、在庫を管理するなど、作業はいくつかに分かれているので、得意なところから始められます。',
   skills:['写真の撮り方','文字入力・データ入力','ていねいな梱包'],who:'写真や文章に興味がある方、細かい作業が得意な方に',
   imgs:['../images/works/ec1.jpg','../images/works/ec2.jpg','../images/works/ec3.jpg']},
- {name:'軽作業',tag:'手しごと',short:'封筒への封入や、シール貼りなどの作業です。',
-  long:'チラシを封筒に入れる、商品にシールを貼るなど、手を動かす作業です。手順をひとつずつ確認しながら進めるので、自分のペースで取り組めます。',
+ {name:'封入作業',tag:'手しごと',short:'チラシや書類の封入、仕分け、発送準備などを行います。',
+  long:'チラシや書類を封筒に入れる、仕分けをする、発送の準備をするなど、手を動かす作業です。手順をひとつずつ確認しながら進めるので、自分のペースで取り組めます。',
   skills:['手順を守って進める力','正確さ・ていねいさ','仲間と分担する経験'],who:'まずは簡単な作業から始めたい方に',
   imgs:['../images/works/light1.jpg','../images/works/light2.jpg','../images/works/light3.jpg']},
- {name:'施設外作業（清掃）',tag:'外での作業',short:'事業所の外で、建物などの清掃作業を行います。',
-  long:'スタッフと一緒に事業所の外へ出かけ、建物の清掃を行います。体を動かしながら、実際の職場に近い環境で働く経験ができます。',
+ {name:'清掃',tag:'事業所内外',short:'事業所や施設の内外の清掃、環境整備などを行います。',
+  long:'事業所の中や、外の施設の清掃、環境整備を行います。体を動かしながら、実際の職場に近い環境で働く経験ができます。',
   skills:['道具の使い方','時間を意識して働く力','外で働く自信'],who:'体を動かすことが好きな方、一般就労を目指したい方に',
   imgs:['../images/works/clean1.jpg','../images/works/clean2.jpg','../images/works/clean3.jpg']},
  {name:'施設外作業（飲食店の仕込み）',tag:'外での作業',short:'飲食店で、野菜を切るなどの仕込み作業を行います。',
@@ -446,7 +449,7 @@ const steps=[['お問い合わせ','お電話またはフォームからご連�
 const stepHtml=(s,short)=>s.map((x,i)=>`<li><span class="num">${i+1}</span><div><h3>${x[0]}</h3>${short?'':`<p style="margin:0">${x[1]}</p>`}</div></li>`).join('');
 document.getElementById('steps').innerHTML=stepHtml(steps,false);
 document.getElementById('miniSteps').innerHTML=stepHtml(steps,true);
-const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集などのクリエイティブ作業、ECサイト運営、封入・シール貼りなどの軽作業、清掃や飲食店の仕込みなどの施設外作業を予定しています（今後変更になる場合があります）。',1],['週に何日から通えますか？','運営内容の確定後に掲載します。',1],['送迎はありますか？','はい、送迎があります。送迎の範囲などは、見学・ご相談のときにご説明します。',0],[SITE.lunchFaq[0],SITE.lunchFaq[1],0],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
+const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集、ECサイト運営（出品・商品管理・データ入力）、封入作業（封入・仕分け・発送準備）、清掃（事業所・施設内外）などを予定しています（今後変更になる場合があります）。',0],['1日どのくらいから通えますか？','1日30分からで大丈夫です。通う日数や時間は、体調に合わせてご相談ください。',0],['送迎はありますか？','はい、送迎があります。送迎の範囲などは、見学・ご相談のときにご説明します。',0],[SITE.lunchFaq[0],SITE.lunchFaq[1],0],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}${q[2]?'<span class="kari">仮</span>':''}</summary><p>${q[1]}</p></details>`).join('');
 document.querySelectorAll('[data-tel]').forEach(a=>{const k=a.dataset.tel;a.href='tel:'+SITE.tel[k].replace(/-/g,'');a.textContent=SITE.tel[k]});
 document.querySelectorAll('[data-tel-text]').forEach(e=>e.textContent=SITE.tel[e.dataset.telText]);
