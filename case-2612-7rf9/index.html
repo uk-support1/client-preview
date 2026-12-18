@@ -75,6 +75,31 @@ nav a.cta{background:var(--grad);color:var(--ongrad)}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
 .works{list-style:none;padding:0;margin:0;display:grid;gap:10px}.works li{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--or);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}.works b{font-size:17px}.works span{color:var(--sub);font-size:15px}
+/* 作業内容：パターンA（コンパクト・写真を横にめくる）／パターンB（長め・作業ごとに大きな写真と説明） */
+.lay-note{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:18px}
+.lay-note b{color:var(--kari)}
+.wa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+@media(max-width:760px){.wa{grid-template-columns:minmax(0,1fr)}}
+.wa .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;background:var(--sunpale);scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 82%;scroll-snap-align:start;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip .cap{font-size:11px;right:8px;bottom:8px}
+.wa .body{padding:16px 20px 20px}
+.wa .tag,.wb .tag{display:inline-block;font:700 12px/1 "Noto Sans JP",sans-serif;color:var(--pur);background:var(--sunpale);border:1.5px solid var(--sun);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+.wa .hint{font-size:13px;color:var(--sub);margin:0 0 4px}
+.wb{display:grid;gap:clamp(40px,6vw,80px)}
+.wb .item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.wb .item:nth-child(even) .pics{order:2}
+@media(max-width:820px){.wb .item{grid-template-columns:minmax(0,1fr)}.wb .item:nth-child(even) .pics{order:0}}
+.wb .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb .pics .imgf:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.wb .no{font:italic 600 20px/1 "Cormorant Garamond",serif;color:var(--or);letter-spacing:.08em;display:block;margin-bottom:6px}
+.wb h3{font-size:clamp(22px,2.6vw,28px)}
+.wb ul{margin:.4em 0 1em;padding-left:1.2em}
+.wb .who{background:var(--sunpale);border-radius:12px;padding:10px 14px;font-size:15px;margin:0}
+.lunch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+@media(max-width:760px){.lunch{grid-template-columns:minmax(0,1fr)}}
 .tbd{color:var(--sub)}
 .hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#2b2420;color:#fff;isolation:isolate}
 .hero .slides,.hero .slide{position:absolute;inset:0}
@@ -322,19 +347,52 @@ const SITE={
 const T='<span class="kari">確認中</span>';
 const telA=k=>`<a href="tel:${SITE.tel[k].replace(/-/g,'')}">${SITE.tel[k]}</a>`;
 const offices=[
-{id:'niihama',short:'よりみち 新居浜',full:'就労継続支援B型事業所 よりみち 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
-{id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',tel:'hikone',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
+{id:'niihama',short:'よりみち 新居浜',full:'就労継続支援B型事業所 よりみち 新居浜',pref:'愛媛県新居浜市',addr:'愛媛県新居浜市若水町1丁目9-19 1階',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'滋賀県彦根市開出今町1733-5 開出今リバノースビルIII 1階',tel:'hikone',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',layout:'b',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
 const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['開所日',T],['作業内容','動画編集、ECサイト運営、軽作業、施設外作業（清掃など）<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
-const works=[['クリエイティブ','動画編集'],['ECサイト運営',''],['軽作業','封入、シール貼りなど'],['施設外作業','清掃作業、飲食店の仕込作業など']];
+/* 作業内容。imgs は今は仮の写真。ゆう君の写真（images/works/）が届いたら差し替える */
+const KARI_IMG='仮の写真';
+const works=[
+ {name:'動画編集',tag:'クリエイティブ',short:'パソコンを使って、動画のカットや文字入れなどを行います。',
+  long:'パソコンと編集ソフトを使って、動画の不要な部分を切ったり、文字や音楽を入れたりする作業です。はじめての方も、基本の操作から少しずつ覚えていけます。',
+  skills:['パソコンの基本操作','編集ソフトの使い方','完成まで仕上げる集中力'],who:'パソコンに興味がある方、コツコツ作ることが好きな方に',
+  imgs:['images/slides/slide4.jpg','images/slides/slide2.jpg','images/hero.jpg']},
+ {name:'ECサイト運営',tag:'ネット販売',short:'ネットショップに載せる商品の撮影や、商品ページの作成、発送の準備をします。',
+  long:'インターネットで商品を販売するお手伝いです。商品の写真を撮る、説明文を入力する、注文が入った商品を梱包するなど、作業はいくつかに分かれているので、得意なところから始められます。',
+  skills:['写真の撮り方','文字入力・データ入力','ていねいな梱包'],who:'写真や文章に興味がある方、細かい作業が得意な方に',
+  imgs:['images/work.jpg','images/slides/slide3.jpg','images/about.jpg']},
+ {name:'軽作業',tag:'手しごと',short:'封筒への封入や、シール貼りなどの作業です。',
+  long:'チラシを封筒に入れる、商品にシールを貼るなど、手を動かす作業です。手順をひとつずつ確認しながら進めるので、自分のペースで取り組めます。',
+  skills:['手順を守って進める力','正確さ・ていねいさ','仲間と分担する経験'],who:'まずは簡単な作業から始めたい方に',
+  imgs:['images/work.jpg','images/slides/slide2.jpg','images/slides/slide3.jpg']},
+ {name:'施設外作業（清掃）',tag:'外での作業',short:'事業所の外で、建物などの清掃作業を行います。',
+  long:'スタッフと一緒に事業所の外へ出かけ、建物の清掃を行います。体を動かしながら、実際の職場に近い環境で働く経験ができます。',
+  skills:['道具の使い方','時間を意識して働く力','外で働く自信'],who:'体を動かすことが好きな方、一般就労を目指したい方に',
+  imgs:['images/slides/slide5.jpg','images/niihama.jpg','images/hikone.jpg']},
+ {name:'施設外作業（飲食店の仕込み）',tag:'外での作業',short:'飲食店で、野菜を切るなどの仕込み作業を行います。',
+  long:'飲食店の厨房で、野菜の下ごしらえなどの仕込み作業を行います。衛生面のルールを守りながら、お店の一員として働く経験ができます。',
+  skills:['衛生管理の基本','包丁や調理器具の扱い','お店で働く経験'],who:'料理や食べ物に関わる仕事に興味がある方に',
+  imgs:['images/slides/slide1.jpg','images/hero.jpg','images/about.jpg']}];
 const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','お昼ごはん・休憩'],['13:00','午後の作業'],['15:30','終わりの会'],['16:00','帰宅（送迎）']];
+const other=o=>offices.find(x=>x.id!==o.id);
+const note=o=>`<div class="lay-note"><b>ご提案：ページの作り方 パターン${o.layout.toUpperCase()}</b>　${o.layout==='a'?'写真を横にめくって見る、すっきりした作り方です。':'作業ごとに大きな写真と説明を並べた、長めでじっくり読める作り方です。'}もう一方は<a href="#${other(o).id}">${other(o).short}のページ（パターン${other(o).layout.toUpperCase()}）</a>でご覧いただけます。どちらかにそろえることも、事業所ごとに分けることもできます。</div>`;
+const figs=(w,cls)=>w.imgs.map((src,i)=>`<${cls==='strip'?'figure':'div class="imgf"'}><img src="${src}" alt="${w.name}の様子（イメージ写真${i+1}）" loading="lazy"><span class="cap">${KARI_IMG}</span></${cls==='strip'?'figure':'div'}>`).join('');
+const dayHtml=`<h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。実際の時間割が決まり次第差し替えます。</p>`;
+const layoutA=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub)">写真は仮のものです。作業ごとの写真ができ次第、差し替えます。</p>
+<div class="wa">${works.map(w=>`<div class="card"><div class="strip">${figs(w,'strip')}</div><div class="body"><span class="tag">${w.tag}</span><h3>${w.name}</h3><p style="margin:0 0 6px">${w.short}</p><p class="hint">写真は横にめくって見られます</p></div></div>`).join('')}</div></div></section>
+<section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card"><h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p></div></div></section>`;
+const layoutB=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub);margin:0">写真は仮のものです。作業ごとの写真ができ次第、差し替えます。</p></div></section>
+<section class="band"><div class="in wb">${works.map((w,i)=>`<div class="item"><div class="pics">${figs(w,'imgf')}</div><div><span class="no">WORK ${String(i+1).padStart(2,'0')}</span><span class="tag">${w.tag}</span><h3>${w.name}</h3><p>${w.long}<span class="kari">仮の文</span></p><b>身につくこと</b><ul>${w.skills.map(x=>`<li>${x}</li>`).join('')}</ul><p class="who">${w.who}</p></div></div>`).join('')}</div></section>
+<section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。<span class="kari">仮の文</span></p><div class="imgf wide"><img src="images/about.jpg" alt="お昼ごはんの時間（イメージ写真）" loading="lazy"><span class="cap">イメージ写真</span></div></div></div></section>
+<section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div><div><h2>スタッフより</h2><p class="tbd">事業所のスタッフからのひとことを掲載します。<span class="kari">仮</span></p></div></div></section>`;
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div><h1>${o.short}</h1><p>${o.pref}・2027年2月1日 開所予定</p></div></div>
-<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div><p>${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p><p class="tbd" style="font-size:15px">事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
-<section class="band pale"><div class="in g2"><div><h2>作業内容</h2><div class="imgf wide" style="margin-bottom:14px"><img src="images/work.jpg" alt="軽作業の手元（イメージ写真）" loading="lazy"><span class="cap">作業のイメージ写真</span></div><ul class="works">${works.map(w=>`<li><b>${w[0]}</b>${w[1]?`<span>${w[1]}</span>`:''}</li>`).join('')}</ul><p style="font-size:14px;color:var(--sub);margin-top:10px">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p></div><div><h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。実際の時間割が決まり次第差し替えます。</p></div></div></section>
+<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div>${o.layout==='a'?`<p>${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p>`:''}<p class="tbd" style="font-size:15px">事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
+${o.layout==='b'?layoutB(o):layoutA(o)}
 <section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.addr)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="ph" style="aspect-ratio:16/10">地図（本番ではGoogleマップを埋め込みます）</div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
 document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['代表者',T],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所','よりみち 新居浜（愛媛県新居浜市）<br>よりみち 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
