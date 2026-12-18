@@ -216,17 +216,3 @@ mark { background: #ffe9a8; padding: 0 2px; }
 .shop-photo { margin: -4px 0 14px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: #eee; }
 .shop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* 問い合わせ帯：本店の写真を背景に（右側はぼかしてオレンジを重ねる） */
-.cta-band--photo { position: relative; padding: 72px 0;
-  background: linear-gradient(90deg, rgba(238,107,32,.06) 0, rgba(238,107,32,.3) 320px, rgba(238,107,32,.85) 600px, rgb(238,107,32) 800px),
-              url(../img/tmp/cta-store.jpg) left center / auto 100% no-repeat, var(--orange); }
-.cta-band--photo .cta-inner { display: grid; grid-template-columns: 1fr 1fr; }
-.cta-band--photo .cta-inner > * { grid-column: 2; }
-.cta-band--photo h2, .cta-band--photo p { text-shadow: 0 1px 6px rgba(120,45,0,.35); }
-@media (max-width: 800px) {
-  .cta-band--photo { padding: 56px 0;
-    background: linear-gradient(rgba(238,107,32,.68), rgba(238,107,32,.86)), url(../img/tmp/cta-store.jpg) left center / cover no-repeat; }
-  .cta-band--photo h2 { font-size: 20px; }
-  .cta-band--photo p { font-size: 14px; }
-  .cta-band--photo .cta-inner { display: block; }
-}
