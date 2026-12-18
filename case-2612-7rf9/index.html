@@ -355,38 +355,38 @@ const feats=[['自分のペースで','体調や気持ちに合わせて、無�
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
 const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['開所日',T],['作業内容','動画編集、ECサイト運営、軽作業、施設外作業（清掃など）<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
-/* 作業内容。imgs は今は仮の写真。ゆう君の写真（images/works/）が届いたら差し替える */
-const KARI_IMG='仮の写真';
+/* 作業内容。写真は images/works/（ゆう君が作ったイメージ写真。実際の写真が届いたら差し替え） */
+const KARI_IMG='イメージ写真';
 const works=[
  {name:'動画編集',tag:'クリエイティブ',short:'パソコンを使って、動画のカットや文字入れなどを行います。',
   long:'パソコンと編集ソフトを使って、動画の不要な部分を切ったり、文字や音楽を入れたりする作業です。はじめての方も、基本の操作から少しずつ覚えていけます。',
   skills:['パソコンの基本操作','編集ソフトの使い方','完成まで仕上げる集中力'],who:'パソコンに興味がある方、コツコツ作ることが好きな方に',
-  imgs:['images/slides/slide4.jpg','images/slides/slide2.jpg','images/hero.jpg']},
+  imgs:['images/works/video1.jpg','images/works/video2.jpg','images/works/video3.jpg']},
  {name:'ECサイト運営',tag:'ネット販売',short:'ネットショップに載せる商品の撮影や、商品ページの作成、発送の準備をします。',
   long:'インターネットで商品を販売するお手伝いです。商品の写真を撮る、説明文を入力する、注文が入った商品を梱包するなど、作業はいくつかに分かれているので、得意なところから始められます。',
   skills:['写真の撮り方','文字入力・データ入力','ていねいな梱包'],who:'写真や文章に興味がある方、細かい作業が得意な方に',
-  imgs:['images/work.jpg','images/slides/slide3.jpg','images/about.jpg']},
+  imgs:['images/works/ec1.jpg','images/works/ec2.jpg','images/works/ec3.jpg']},
  {name:'軽作業',tag:'手しごと',short:'封筒への封入や、シール貼りなどの作業です。',
   long:'チラシを封筒に入れる、商品にシールを貼るなど、手を動かす作業です。手順をひとつずつ確認しながら進めるので、自分のペースで取り組めます。',
   skills:['手順を守って進める力','正確さ・ていねいさ','仲間と分担する経験'],who:'まずは簡単な作業から始めたい方に',
-  imgs:['images/work.jpg','images/slides/slide2.jpg','images/slides/slide3.jpg']},
+  imgs:['images/works/light1.jpg','images/works/light2.jpg','images/works/light3.jpg']},
  {name:'施設外作業（清掃）',tag:'外での作業',short:'事業所の外で、建物などの清掃作業を行います。',
   long:'スタッフと一緒に事業所の外へ出かけ、建物の清掃を行います。体を動かしながら、実際の職場に近い環境で働く経験ができます。',
   skills:['道具の使い方','時間を意識して働く力','外で働く自信'],who:'体を動かすことが好きな方、一般就労を目指したい方に',
-  imgs:['images/slides/slide5.jpg','images/niihama.jpg','images/hikone.jpg']},
+  imgs:['images/works/clean1.jpg','images/works/clean2.jpg','images/works/clean3.jpg']},
  {name:'施設外作業（飲食店の仕込み）',tag:'外での作業',short:'飲食店で、野菜を切るなどの仕込み作業を行います。',
   long:'飲食店の厨房で、野菜の下ごしらえなどの仕込み作業を行います。衛生面のルールを守りながら、お店の一員として働く経験ができます。',
   skills:['衛生管理の基本','包丁や調理器具の扱い','お店で働く経験'],who:'料理や食べ物に関わる仕事に興味がある方に',
-  imgs:['images/slides/slide1.jpg','images/hero.jpg','images/about.jpg']}];
+  imgs:['images/works/prep1.jpg','images/works/prep2.jpg','images/works/prep3.jpg']}];
 const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','お昼ごはん・休憩'],['13:00','午後の作業'],['15:30','終わりの会'],['16:00','帰宅（送迎）']];
 const other=o=>offices.find(x=>x.id!==o.id);
 const note=o=>`<div class="lay-note"><b>ご提案：ページの作り方 パターン${o.layout.toUpperCase()}</b>　${o.layout==='a'?'写真を横にめくって見る、すっきりした作り方です。':'作業ごとに大きな写真と説明を並べた、長めでじっくり読める作り方です。'}もう一方は<a href="#${other(o).id}">${other(o).short}のページ（パターン${other(o).layout.toUpperCase()}）</a>でご覧いただけます。どちらかにそろえることも、事業所ごとに分けることもできます。</div>`;
 const figs=(w,cls)=>w.imgs.map((src,i)=>`<${cls==='strip'?'figure':'div class="imgf"'}><img src="${src}" alt="${w.name}の様子（イメージ写真${i+1}）" loading="lazy"><span class="cap">${KARI_IMG}</span></${cls==='strip'?'figure':'div'}>`).join('');
 const dayHtml=`<h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。実際の時間割が決まり次第差し替えます。</p>`;
-const layoutA=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub)">写真は仮のものです。作業ごとの写真ができ次第、差し替えます。</p>
+const layoutA=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub)">写真はイメージです。</p>
 <div class="wa">${works.map(w=>`<div class="card"><div class="strip">${figs(w,'strip')}</div><div class="body"><span class="tag">${w.tag}</span><h3>${w.name}</h3><p style="margin:0 0 6px">${w.short}</p><p class="hint">写真は横にめくって見られます</p></div></div>`).join('')}</div></div></section>
 <section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card"><h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p></div></div></section>`;
-const layoutB=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub);margin:0">写真は仮のものです。作業ごとの写真ができ次第、差し替えます。</p></div></section>
+const layoutB=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub);margin:0">写真はイメージです。</p></div></section>
 <section class="band"><div class="in wb">${works.map((w,i)=>`<div class="item"><div class="pics">${figs(w,'imgf')}</div><div><span class="no">WORK ${String(i+1).padStart(2,'0')}</span><span class="tag">${w.tag}</span><h3>${w.name}</h3><p>${w.long}<span class="kari">仮の文</span></p><b>身につくこと</b><ul>${w.skills.map(x=>`<li>${x}</li>`).join('')}</ul><p class="who">${w.who}</p></div></div>`).join('')}</div></section>
 <section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。<span class="kari">仮の文</span></p><div class="imgf wide"><img src="images/about.jpg" alt="お昼ごはんの時間（イメージ写真）" loading="lazy"><span class="cap">イメージ写真</span></div></div></div></section>
 <section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div><div><h2>スタッフより</h2><p class="tbd">事業所のスタッフからのひとことを掲載します。<span class="kari">仮</span></p></div></div></section>`;
