@@ -213,3 +213,5 @@ mark { background: #ffe9a8; padding: 0 2px; }
 /* 仮写真（現行サイトから切り出し。支給写真に差し替え予定） */
 .ph.has-img { padding: 0; background: #eee; overflow: hidden; }
 .ph.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shop-photo { margin: -4px 0 14px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: #eee; }
+.shop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
