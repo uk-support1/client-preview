@@ -414,7 +414,7 @@ document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="car
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
-const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['開所日',T],['作業内容','動画編集、ECサイト運営、封入作業、清掃など<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
+const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['営業日',T],['作業内容','動画編集、ECサイト運営、封入作業、清掃など<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
 /* 作業内容。写真は images/works/（ゆう君が作ったイメージ写真。実際の写真が届いたら差し替え） */
 const KARI_IMG='イメージ写真';
 const works=[
