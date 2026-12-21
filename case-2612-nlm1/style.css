@@ -13,18 +13,36 @@ a{color:inherit}
 .hd.solid .hd-nav a{color:#1c1c1c}
 .hd-menu{display:none}
 /* key visual */
-.kv{position:relative;height:100vh;height:100svh;min-height:560px;background:#111;overflow:hidden}
+.kv{position:relative;height:100vh;height:100svh;min-height:560px;background:#0d0d0d;overflow:hidden}
 .kv-photos{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
-.kv-ph{overflow:hidden}
-.kv-ph img{filter:grayscale(1) brightness(.88);object-position:50% 18%;transform:scale(1.03);animation:kvzoom 9s ease-out forwards}
+.kv-ph{position:relative;overflow:hidden}
+.kv-ph img{filter:grayscale(1) brightness(.9);object-position:50% 0;transform:scale(1.12);animation:kvzoom 14s cubic-bezier(.2,.6,.2,1) .2s forwards}
 @keyframes kvzoom{to{transform:scale(1)}}
-.kv-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(96px + 5vh);color:#fff;text-align:center;text-shadow:0 2px 24px rgba(0,0,0,.5);opacity:0;animation:up 1.6s .6s ease forwards}
-.kv-brush{background:url(img/brush.png) center/100% 100% no-repeat;padding:clamp(22px,3.2vw,44px) clamp(40px,6vw,90px);text-shadow:0 2px 6px rgba(60,0,10,.45)}
-.kv-pre{font-size:clamp(14px,1.5vw,19px);letter-spacing:.3em;font-weight:600}
-.kv-ttl{font-weight:600;font-size:clamp(30px,3.8vw,54px);letter-spacing:.12em;line-height:1.4;margin:.15em 0 .25em}
-.kv-msg{font-size:clamp(14px,1.45vw,19px);letter-spacing:.12em;line-height:1.9;font-weight:600}
-.kv-en{margin-top:18px;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:14px;opacity:.85}
-.kv-scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:12px;text-decoration:none;padding-bottom:56px}
+/* 黒い幕が上下に開いて写真が現れる */
+.kv-ph::after{content:"";position:absolute;inset:0;background:#0d0d0d;animation:curtainUp 1.3s cubic-bezier(.77,0,.18,1) .15s forwards}
+.kv-ph--r::after{animation-name:curtainDown;animation-delay:.45s}
+@keyframes curtainUp{to{transform:translateY(-101%)}}
+@keyframes curtainDown{to{transform:translateY(101%)}}
+.kv-ph--l::before{content:"";position:absolute;z-index:1;top:0;right:0;bottom:0;width:22%;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35));pointer-events:none}
+/* 下に向かって暗くし、文字を読みやすく */
+.kv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 18%,transparent 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
+.kv-copy{position:absolute;z-index:2;left:4.5vw;bottom:7vh;color:#fff;text-align:center}
+.kv-brush{position:relative;padding:clamp(20px,3.2vh,40px) clamp(36px,4.2vw,76px);text-shadow:0 2px 6px rgba(60,0,10,.45)}
+/* 赤い筆を左から右へ「塗る」 */
+.kv-brush::before{content:"";position:absolute;inset:-4% -3%;z-index:-1;background:url(img/brush.png) center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.6) 47%,transparent 55%);mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.6) 47%,transparent 55%);
+  -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transform:skewX(-6deg) scaleX(.96);transform-origin:left center;
+  animation:paint 1.15s cubic-bezier(.65,0,.25,1) 1.35s forwards}
+@keyframes paint{60%{transform:skewX(-2deg) scaleX(1.01)}to{-webkit-mask-position:0 0;mask-position:0 0;transform:none}}
+.ln{opacity:0;transform:translateY(14px);animation:lnUp .9s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+@keyframes lnUp{to{opacity:1;transform:none}}
+.kv-pre{font-size:clamp(13px,min(1.3vw,2.2vh),18px);letter-spacing:.3em;font-weight:600}
+.kv-ttl{font-weight:600;font-size:clamp(26px,min(3.4vw,6vh),52px);letter-spacing:.1em;line-height:1.35;margin:.15em 0 .25em;white-space:nowrap}
+.kv-ttl span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.35em) scale(1.15);animation:chr .8s cubic-bezier(.2,.7,.2,1) calc(2.25s + var(--i) * .09s) forwards}
+@keyframes chr{to{opacity:1;filter:none;transform:none}}
+.kv-msg{font-size:clamp(13px,min(1.25vw,2.1vh),18px);letter-spacing:.1em;line-height:1.9;font-weight:600}
+.kv-en{position:absolute;z-index:2;right:4.5vw;bottom:7vh;margin:0;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:14px;opacity:0;animation:lnUp 1s ease 3.5s forwards}
+.kv-scroll{position:absolute;z-index:2;left:0;right:0;width:max-content;margin:0 auto;bottom:22px;opacity:0;animation:lnUp 1s ease 3.8s forwards;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:12px;text-decoration:none;padding-bottom:56px}
 .kv-scroll::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:46px;background:#fff;animation:line 2s infinite}
 @keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -108,13 +126,17 @@ a{color:inherit}
   .nav-open .hd-nav{opacity:1;pointer-events:auto}
   .hd-nav a,.hd.solid .hd-nav a{color:#1c1c1c;font-size:20px}
   .kv-photos{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
-  .kv-ph--l img{object-position:50% 12%}
-  .kv-ph--r img{object-position:50% 0}
-  .kv-copy{justify-content:center;padding-bottom:0}
+  .kv-ph img{position:absolute;max-width:none;width:150%;height:auto}
+  .kv-ph--l img{left:-43%;top:0;transform-origin:62% 15%}
+  .kv-ph--r img{left:0;top:-50px;transform-origin:18% 20%}
+  .kv-ph--l::before{display:none}
+  .kv-ph::after{animation-name:curtainLeft}.kv-ph--r::after{animation-name:curtainRight}
+  .kv-copy{left:0;right:0;margin:0 auto;bottom:max(48px,6vh);width:max-content}
   .kv-en{display:none}
-  .kv-ttl{font-size:28px;letter-spacing:.06em}
-  .kv-brush{padding:20px 26px;margin:0 12px}
-  .kv-pre{font-size:14px;letter-spacing:.3em}
+  .kv-ttl{font-size:25px;letter-spacing:.06em}
+  .kv-brush{padding:14px 22px}
+  .kv-pre,.kv-msg{font-size:12.5px}
+  .kv-scroll{display:none}
   .sec{padding:90px 6vw}
   .sec-head{margin-bottom:44px}
   .about-txt{text-align:left;margin-bottom:50px}
@@ -133,3 +155,6 @@ a{color:inherit}
   .ceo-ph{max-width:320px;margin:0 auto}
   .info div{grid-template-columns:90px 1fr;font-size:13px}
 }
+@keyframes curtainLeft{to{transform:translateX(-101%)}}
+@keyframes curtainRight{to{transform:translateX(101%)}}
+@media (prefers-reduced-motion:reduce){.kv *,.kv *::before,.kv *::after,.kv-ph::after{animation-duration:.01s!important;animation-delay:0s!important}}
