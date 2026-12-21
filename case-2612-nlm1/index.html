@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ホームクリーニング｜職人品質宣言（構成案）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,15 +25,31 @@
     <figure class="kv-ph kv-ph--r"><img src="img/hero-r.jpg" alt="シミ抜きをする代表"></figure>
   </div>
   <div class="kv-copy">
-    <div class="kv-brush">
-      <p class="kv-pre ln" style="--d:2.0s">ホームクリーニングは</p>
-      <h1 class="kv-ttl" aria-label="“職人品質宣言”"><span style="--i:0">“</span><span style="--i:1">職</span><span style="--i:2">人</span><span style="--i:3">品</span><span style="--i:4">質</span><span style="--i:5">宣</span><span style="--i:6">言</span><span style="--i:7">”</span></h1>
-      <p class="kv-msg ln" style="--d:3.1s">地域の皆様に、常に最先端の<br>クリーニングをご提供します</p>
-    </div>
+    <p class="kv-pre ln" style="--d:1.9s">ホームクリーニングは</p>
+    <div class="kv-rule"></div>
+    <h1 class="kv-ttl" aria-label="“職人品質宣言”"><span class="q" style="--i:0">“</span><span style="--i:1">職</span><span style="--i:2">人</span><span style="--i:3">品</span><span style="--i:4">質</span><span style="--i:5">宣</span><span style="--i:6">言</span><span class="q" style="--i:7">”</span></h1>
+    <div class="kv-rule kv-rule--b"></div>
+    <p class="kv-msg ln" style="--d:3.2s">地域の皆様に、常に最先端のクリーニングをご提供します</p>
   </div>
   <p class="kv-en">Since 1956, Iida Nagano</p>
   <a class="kv-scroll" href="#about">SCROLL</a>
 </section>
+
+<section class="succ" id="succession">
+  <div class="succ-head fade">
+    <p class="en">SINCE 1956</p>
+    <h2>父の手から、息子の手へ。</h2>
+  </div>
+  <div class="succ-row fade">
+    <figure class="succ-ph succ-ph--past"><img src="img/hero-l2.jpg" alt="シミ抜きをする先代"><figcaption>先代</figcaption></figure>
+    <div class="succ-line"><span class="y">1956</span><i></i><span class="m">70年、受け継ぐ</span><i></i><span class="y">2026</span></div>
+    <figure class="succ-ph succ-ph--now"><img src="img/succ-now.jpg" alt="シミ抜きをする代表"><figcaption>代表取締役　乾 光太郎</figcaption></figure>
+  </div>
+  <div class="succ-txt fade">
+    <p>昭和31年、飯田市川路の小さな洗濯屋から始まりました。<br>シミを見きわめる目、生地にふれる手の感覚。<br>受け継いできたのは機械ではなく、衣類と向き合う姿勢です。</p>
+  </div>
+</section>
+<div class="succ-fade"><p class="succ-now fade">そして、いま。</p></div>
 
 <section class="sec about" id="about">
   <div class="sec-head fade">
@@ -52,15 +68,7 @@
   </div>
 </section>
 
-<section class="history">
-  <div class="history-in fade">
-    <p class="history-year">1956</p>
-    <div>
-      <h2>飯田・川路で生まれて、70年。</h2>
-      <p>昭和31年、飯田市川路で小さな洗濯屋として始まりました。<br>親から子へ、手から手へ。受け継いできたのは機械ではなく、衣類と向き合う姿勢です。<br>2026年、創業70年。飯田下伊那の皆さまの暮らしのそばで、これからも。</p>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec works" id="works">
   <div class="sec-head fade">
@@ -170,7 +178,8 @@
 document.querySelectorAll('.hd-nav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.fade').forEach(el=>io.observe(el));
-const hd=document.querySelector('.hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+const hd=document.querySelector('.hd'),light=document.getElementById('about');
+const hdUp=()=>{const past=scrollY>innerHeight*.6,onLight=light.getBoundingClientRect().top<70;hd.classList.toggle('solid',past&&onLight);hd.classList.toggle('dark',past&&!onLight)};addEventListener('scroll',hdUp,{passive:true});hdUp();
 document.querySelectorAll('[data-slider]').forEach(s=>{
   const f=[...s.children];let i=0;f[0].classList.add('on');
   const dots=document.createElement('div');dots.className='dots';f.forEach((_,k)=>{const b=document.createElement('button');b.onclick=()=>go(k);dots.appendChild(b)});s.appendChild(dots);
