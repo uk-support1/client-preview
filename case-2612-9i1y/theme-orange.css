@@ -1,0 +1,20 @@
+/* オレンジ版（乾様のご意見：トップは黒でなく、オレンジの色合いに） */
+:root{--or:#f75f0d;--or-d:#d9500a;--or-dd:#a63c08}
+.hd,.hd.dark,.hd.solid{background:rgba(250,246,240,.96);-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:16px;padding-bottom:16px}
+.hd .hd-nav a,.hd.dark .hd-nav a{color:#3a2a20}
+.hd .hd-menu span{background:#3a2a20}
+.kv{background:var(--or)}
+.kv-ph img{filter:grayscale(1) sepia(1) saturate(2.6) hue-rotate(-12deg) brightness(.98) contrast(1.02)}
+.kv-ph--l::before{background:linear-gradient(90deg,transparent,rgba(120,40,5,.25))}
+.kv::after{background:linear-gradient(180deg,rgba(247,95,13,.15) 0,transparent 25%,transparent 50%,rgba(180,60,8,.55) 100%)}
+.kv-copy{text-shadow:0 2px 16px rgba(110,35,0,.55)}
+.kv-copy::before{background:radial-gradient(closest-side,rgba(150,50,5,.5),transparent)}
+.cut i{background:var(--or)}
+.cut--sec .cut-r{background:var(--or-d)}
+.cut .blade line{stroke:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.en{color:var(--or-d)}
+.process li span{color:var(--or)}
+.form button{background:var(--or)}
+.st-cta{background:var(--or)}
+.st-btn{border-color:#fff;color:#fff}.st-btn:hover{background:#fff;color:var(--or)}
+.ft-top{color:var(--or-d)}
