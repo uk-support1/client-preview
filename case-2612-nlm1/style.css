@@ -206,11 +206,10 @@ a{color:inherit}
 .cut-wrap.on .cut--sec .cut-l{transform:translate(-80%,-30%) rotate(-6deg);transition-delay:.45s}
 .cut-wrap.on .cut--sec .cut-r{transform:translate(80%,30%) rotate(6deg);transition-delay:.45s}
 @media (prefers-reduced-motion:reduce){.cut{display:none}.kv-ttl{clip-path:none}}
-.cut--ph i{background:#1a1a1a}
-.ceo-ph img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1) .6s}
-.ceo-ph.on img{transform:none}
-.ceo-ph.on .cut--sec .blade line{animation-delay:.35s,.95s}
-.ceo-ph.on .cut--sec i{transition-delay:.8s}
+.ceo-band .company{padding-bottom:40px}
+.company--info{padding-top:40px}
+.ceo-ph img{transform:scale(1.12);transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .7s}
+.ceo-band.on .ceo-ph img{transform:none}
 /* オープニング：闇から静かに浮かび上がる */
 .kv-ph{opacity:0;animation:phIn 2.8s ease .1s forwards}
 .kv-ph--r{animation-delay:.6s}
