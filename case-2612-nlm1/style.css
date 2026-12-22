@@ -216,3 +216,18 @@ a{color:inherit}
 @keyframes phIn{to{opacity:1}}
 @keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
 @media (prefers-reduced-motion:reduce){.kv-ph,.kv-ttl{opacity:1;filter:none;animation:none}}
+/* 3つの約束ページ */
+.st-hero{padding:190px 6vw 120px;text-align:center;background:#f4f2ee}
+.st-hero h1{font-weight:600;font-size:clamp(28px,4vw,48px);line-height:1.6;margin-top:16px}
+.st{padding-top:110px;padding-bottom:110px}
+.st .feat{margin-bottom:0}
+.st-band:nth-of-type(even){background:#ebe7e0}
+.st-note{font-size:13px;color:#777;border-top:1px solid #d8d2c7;padding-top:14px}
+.st-band .feat-ph img{transform:scale(1.1);transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .7s}
+.st-band.on .feat-ph img{transform:none}
+.st-cta{text-align:center;padding:110px 6vw;background:#1c1c1c;color:#eee}
+.st-cta p{font-size:clamp(17px,2vw,22px);letter-spacing:.1em}
+.st-btn{display:inline-block;margin-top:30px;padding:16px 60px;border:1px solid #e9dfc8;color:#e9dfc8;text-decoration:none;letter-spacing:.2em;transition:background .4s,color .4s}
+.st-btn:hover{background:#e9dfc8;color:#1c1c1c}
+.st-link{text-align:center;margin-top:60px}.st-link a{color:#1c1c1c;letter-spacing:.15em;border-bottom:1px solid #1c1c1c;padding-bottom:6px;text-decoration:none}
+@media (max-width:768px){.st-hero{padding:130px 6vw 80px}.st{padding-top:70px;padding-bottom:70px}}
