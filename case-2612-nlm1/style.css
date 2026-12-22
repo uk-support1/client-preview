@@ -27,20 +27,20 @@ a{color:inherit}
 .kv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 18%,transparent 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
 .kv-copy{position:absolute;z-index:2;left:0;right:0;bottom:max(130px,calc(42% - 200px));margin:0 auto;width:max-content;max-width:92vw;color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 /* 文字の後ろだけ、ほんのり暗くして読みやすく */
-.kv-copy::before{content:"";position:absolute;inset:-60% -25%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:0;animation:lnUp 1.6s ease 1.2s forwards}
+.kv-copy::before{content:"";position:absolute;inset:-60% -25%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:0;animation:lnUp 2s ease 2.2s forwards}
 .ln{opacity:0;transform:translateY(14px);animation:lnUp .9s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
 @keyframes lnUp{to{opacity:1;transform:none}}
-.kv-pre{font-size:clamp(13px,min(1.3vw,2.2vh),18px);letter-spacing:.5em;font-weight:600;margin-bottom:14px;opacity:0;animation:soft 1.6s ease 2.6s forwards}
+.kv-pre{font-size:clamp(13px,min(1.3vw,2.2vh),18px);letter-spacing:.5em;font-weight:600;margin-bottom:14px;opacity:0;animation:soft 1.4s ease 1.1s forwards}
 /* 細い線が中央から左右へ伸びる */
 @keyframes rule{to{transform:scaleX(1)}}
-.kv-ttl{font-weight:500;font-size:clamp(30px,min(4.4vw,7.6vh),64px);letter-spacing:.2em;line-height:1;padding:.3em 0 .3em .2em;white-space:nowrap;opacity:0;filter:blur(10px);animation:ink 2s cubic-bezier(.3,.6,.2,1) 1.5s forwards}
+.kv-ttl{font-weight:500;font-size:clamp(30px,min(4.4vw,7.6vh),64px);letter-spacing:.2em;line-height:1;padding:.3em 0 .3em .2em;white-space:nowrap;opacity:0;filter:blur(6px);transform:scale(1.04);animation:ink 1s cubic-bezier(.2,.7,.2,1) .35s forwards}
 /* 線の内側から、文字が1字ずつせり上がる */
 @keyframes rise{to{transform:none}}
 /* 仕上げに、光がひと筋走る（洗い上がりのツヤ） */
 @keyframes shine{0%{opacity:1;left:-30%}100%{opacity:1;left:115%}}
-.kv-msg{margin-top:16px;font-size:clamp(13px,min(1.3vw,2.2vh),18px);letter-spacing:.18em;line-height:1.9;font-weight:600;opacity:0;animation:soft 1.6s ease 2.9s forwards}
-.kv-en{position:absolute;z-index:2;right:4.5vw;bottom:5vh;margin:0;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:14px;opacity:0;animation:lnUp 1s ease 3.5s forwards}
-.kv-scroll{position:absolute;z-index:2;left:0;right:0;width:max-content;margin:0 auto;bottom:22px;opacity:0;animation:lnUp 1s ease 3.8s forwards;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:12px;text-decoration:none;padding-bottom:56px}
+.kv-msg{margin-top:16px;font-size:clamp(13px,min(1.3vw,2.2vh),18px);letter-spacing:.18em;line-height:1.9;font-weight:600;opacity:0;animation:soft 1.4s ease 1.4s forwards}
+.kv-en{position:absolute;z-index:2;right:4.5vw;bottom:5vh;margin:0;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:14px;opacity:0;animation:lnUp 1s ease 5s forwards}
+.kv-scroll{position:absolute;z-index:2;left:0;right:0;width:max-content;margin:0 auto;bottom:22px;opacity:0;animation:lnUp 1s ease 5.3s forwards;color:#fff;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:12px;text-decoration:none;padding-bottom:56px}
 .kv-scroll::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:46px;background:#fff;animation:line 2s infinite}
 @keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -211,8 +211,8 @@ a{color:inherit}
 .ceo-ph img{transform:scale(1.12);transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .7s}
 .ceo-band.on .ceo-ph img{transform:none}
 /* オープニング：闇から静かに浮かび上がる */
-.kv-ph{opacity:0;animation:phIn 2.8s ease .1s forwards}
-.kv-ph--r{animation-delay:.6s}
+.kv-ph{opacity:0;animation:phIn 3.4s ease-in-out 2.2s forwards}
+.kv-ph--r{animation-delay:2.7s}
 @keyframes phIn{to{opacity:1}}
-@keyframes ink{to{opacity:1;filter:blur(0)}}
+@keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
 @media (prefers-reduced-motion:reduce){.kv-ph,.kv-ttl{opacity:1;filter:none;animation:none}}
