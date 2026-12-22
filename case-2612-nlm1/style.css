@@ -206,3 +206,8 @@ a{color:inherit}
 .cut-wrap.on .cut--sec .cut-l{transform:translate(-80%,-30%) rotate(-6deg);transition-delay:.45s}
 .cut-wrap.on .cut--sec .cut-r{transform:translate(80%,30%) rotate(6deg);transition-delay:.45s}
 @media (prefers-reduced-motion:reduce){.cut{display:none}.kv-ttl{clip-path:none}}
+.cut--ph i{background:#1a1a1a}
+.ceo-ph img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1) .6s}
+.ceo-ph.on img{transform:none}
+.ceo-ph.on .cut--sec .blade line{animation-delay:.35s,.95s}
+.ceo-ph.on .cut--sec i{transition-delay:.8s}
