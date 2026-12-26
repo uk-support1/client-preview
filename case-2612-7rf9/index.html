@@ -18,12 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
 <style>
-/* VOICE everyday, warm and lively: a place to stop by on life's way (よりみち)
-   IDEA a hand-painted shop sign and the little path that leads to it
-   PICTURE a full-width photo (AI image, labelled as such until real photos arrive) with the logo card over it
-   COLOUR client asked for yellow/orange, pop and lively; the logo brings a purple-to-pink gradient: yellow fields, orange support, logo gradient for actions and quotes; dashed blue only for 仮 marks
-   TYPE Zen Kaku Gothic New (clean, upright, lets the brush-style logo lead) + Noto Sans JP at 17px for readers in their 20s to 70s
-   LAYOUT laptop: scene full-bleed with the title in its quiet top-left; phone: title, scene, buttons stacked */
+
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1d1a17);
 --ink:light-dark(#2b2420,#f3ece2);
@@ -40,7 +35,7 @@
 --kari:light-dark(#2f6fd6,#7fa8f0);
 --karibg:light-dark(#eef4ff,#1e2a40);
 --tint:30,18,40;--btnsh:#4a0f8f;--emgrad:linear-gradient(100deg,#ffd6f0,#ffb3d9 40%,#ffd23f);--ongrad:#fff}
-/* 色はA案（やさしい黄色×オレンジ）で確定（2026-12-12 お客様回答）。上の :root の紫系の値をここで上書きしている */
+
 :root{--pur:light-dark(#c45c14,#ffb366);--pink:light-dark(#ff8a7a,#ff9f90);--grad:linear-gradient(100deg,#ffa94d,#ffc44d 55%,#ffd96b);--ongrad:#4a2a0a;--sun:light-dark(#ffcf4d,#e0a816);--sunpale:light-dark(#fff6df,#2a251c);--or:light-dark(#ff9b3d,#ffab5c);--line:light-dark(#f3e4c4,#3a342e);--tint:84,48,18;--btnsh:#d98326;--emgrad:linear-gradient(100deg,#fff3c2,#ffd45c 50%,#ffae4d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -72,7 +67,7 @@ nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15px;
 nav a:hover{background:var(--sunpale)}
 nav a[aria-current=page]{background:var(--sunpale);color:var(--pur);box-shadow:inset 0 -3px 0 var(--sun)}
 nav a.cta{background:var(--grad);color:var(--ongrad)}
-/* スマホのナビ：ロゴ＋お問い合わせ＋メニューボタン。メニューは開閉式（12/18 上原さん指摘） */
+
 .menu-btn,.hd-cta{display:none}
 @media(max-width:860px){
 .hd{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
@@ -98,7 +93,7 @@ header{position:sticky}
 .kbox{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:16px 20px;color:var(--ink)}
 .kbox b{color:var(--kari)}
 .works{list-style:none;padding:0;margin:0;display:grid;gap:10px}.works li{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--or);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}.works b{font-size:17px}.works span{color:var(--sub);font-size:15px}
-/* 作業内容：パターンA（コンパクト・写真を横にめくる）／パターンB（長め・作業ごとに大きな写真と説明） */
+
 .lay-note{border:2px dashed var(--kari);background:var(--karibg);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:18px}
 .lay-note b{color:var(--kari)}
 .wa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
@@ -154,7 +149,7 @@ header{position:sticky}
 @keyframes up{to{opacity:1;transform:none}}
 @media(max-width:860px){.hero{height:min(90svh,780px);min-height:600px}.hero .slide img{object-position:70% 30%;transform-origin:70% 30%}.hero .veil{background:linear-gradient(0deg,rgba(var(--tint),.72),rgba(var(--tint),.45) 45%,rgba(var(--tint),0) 70%);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 72%);mask-image:linear-gradient(0deg,#000 40%,transparent 72%)}.hero .shade{background:linear-gradient(0deg,rgba(var(--tint),.4),transparent 60%)}.hero .copy{justify-content:flex-end;padding:0 max(5vw,18px) 64px;max-width:none}.hero .eyebrow{letter-spacing:.16em;font-size:12px;margin-bottom:12px}.hero .en{margin-bottom:14px}.hero .lead{font-size:15px;line-height:1.85;margin-bottom:20px}.hero .dots{bottom:24px;left:max(5vw,18px)}}
 @media(prefers-reduced-motion:reduce){.hero .slide.on img,.hero .dots i.on::after,.hero .in-anim>*{animation:none;opacity:1;transform:none}.hero .slide{transition:none}}
-/* 修正1回目（12/18 上原さん）：ヒーローが暗く見えるため、左側の重ねを茶色からクリーム色に変え、文字を濃い茶色にして明るい印象にする */
+
 .hero{color:#3a2412;background:#fff6df}
 .hero .veil{-webkit-backdrop-filter:blur(10px) saturate(1.1) brightness(1.08);backdrop-filter:blur(10px) saturate(1.1) brightness(1.08);background:linear-gradient(90deg,rgba(255,250,238,.88),rgba(255,247,228,.7) 38%,rgba(255,247,228,0) 64%)}
 .hero .shade{background:linear-gradient(90deg,rgba(255,236,190,.35),transparent 55%)}
@@ -233,7 +228,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 </style>
 </head>
 <body>
-<div class="notice">お客様確認用（12/21更新）です。青い点線の「仮」「確認中」マークと写真は、今後いただく情報・写真で差し替えます。</div>
 <header><div class="hd">
 <a class="logo" href="#home"><img src="logo.png" alt="よりみち YORIMICHI 就労継続支援B型事業所" width="900" height="619"></a>
 <a class="hd-cta" href="#contact">見学・相談</a>
@@ -303,7 +297,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <section class="band"><div class="in">
 <h2>よりみちの特徴</h2>
 <div class="g3" id="feats2"></div>
-<p style="margin-top:1em;font-size:14px;color:var(--sub)">特徴3項目は、創業の想いから構成した案です。支援体制などが決まり次第、具体的な内容に書き換えます。</p>
 </div></section>
 <section class="band pale"><div class="in g2">
 <div><h2>ご利用の流れ</h2><h3>就労継続支援B型とは</h3><p>障害者総合支援法にもとづく福祉サービスのひとつです。一般の企業で働くことに不安がある方が、雇用契約を結ばずに、体調に合わせて作業や訓練に取り組み、作業に応じた工賃を受け取ることができます。</p><p>利用には、お住まいの市町村が発行する「障害福祉サービス受給者証」が必要です。申請の進め方も一緒にご案内します。</p></div>
@@ -312,7 +305,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <section class="band"><div class="in" style="max-width:860px">
 <h2>よくある質問</h2>
 <div id="faq"></div>
-<p style="margin-top:1.4em;font-size:14px;color:var(--sub)">「仮」の回答は、運営内容が確定し次第差し替えます。</p>
 </div></section>
 <section class="band pale"><div class="in"><h2>法人概要</h2><dl class="info card" id="corp"></dl></div></section>
 </section>
@@ -321,7 +313,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <section class="page" id="p-hikone"></section>
 
 <section class="page" id="p-privacy">
-<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ プライバシーポリシー</div><h1>プライバシーポリシー</h1><p>個人情報の取り扱いについて <span class="kari">仮の文：内容をご確認ください</span></p></div></div>
+<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ プライバシーポリシー</div><h1>プライバシーポリシー</h1><p>個人情報の取り扱いについて</p></div></div>
 <section class="band"><div class="in pp" style="max-width:860px">
 <p>合同会社隣人（以下「当法人」）は、就労継続支援B型事業所「寄り道 新居浜」「よりみち 彦根」の運営にあたり、ご本人・ご家族・関係機関の皆さまからお預かりする個人情報を、次のとおり大切に取り扱います。</p>
 <h2>1. 集める情報</h2><p>お問い合わせフォーム、お電話、見学・ご相談の際に、お名前、ご連絡先（電話番号・メールアドレス）、ご相談の内容など、必要な範囲の情報をお伺いします。ご相談の内容に、障害や体調に関することなど配慮が必要な情報が含まれる場合は、ご本人（またはご家族など）の同意をいただいたうえでお預かりします。</p>
@@ -359,15 +351,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <h3>お電話でのお問い合わせ</h3>
 <div><div class="pref">運営：合同会社隣人</div><a class="tel" data-tel="corp"></a></div>
 <div class="row" style="gap:18px 32px"><div><div class="pref"><span data-nname></span> 新居浜</div><a class="tel" data-tel="niihama"></a></div><div><div class="pref">よりみち 彦根</div><a class="tel" data-tel="hikone"></a></div></div><p style="margin:0;font-size:15px"><b>受付時間</b>　<span data-hours></span></p>
-<h3 style="margin-top:10px">LINEでのご相談</h3>
-<p style="margin:0" class="tbd">公式LINEの友だち追加ボタンをここに設置します。<span class="kari">URL確認中</span></p>
 </div>
 </div></section>
 </section>
 </main>
 
 <section class="band cta-band"><div class="in">
-<div><h2>まずは見学から、気軽によりみちを。</h2><p style="margin:0">開所前のご相談も受け付けています。<span class="kari">要確認</span></p></div>
+<div><h2>まずは見学から、気軽によりみちを。</h2><p style="margin:0">開所前のご相談も受け付けています。</p></div>
 <a class="btn p" href="#contact">見学・相談のお問い合わせ</a>
 </div></section>
 <footer class="band"><div class="in ft">
@@ -377,35 +367,34 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 </div><div class="in" style="margin-top:28px;font-size:13px;color:#b9ad9f">© 合同会社隣人</div></footer>
 
 <script>
-/* ===== 差し替え用の設定（電話番号・受付時間・SNS・昼食の文はここだけ直せば全ページに反映） ===== */
+
+/* 電話番号・受付時間・SNS・昼食の文は、ここを直すと全ページに反映されます */
 const SITE={
  tel:{corp:'050-1794-0745',
-      niihama:'090-7314-3934', // 12/20 天野様指示で仮（NTTの新番号が決まり次第ここを差し替え。旧 0897-47-6850）
+      niihama:'090-7314-3934',
       hikone:'0749-47-4908'},
  mail:'yorimichijapan2026@gmail.com',
- /* 新居浜の名前とロゴ（チラシでは新居浜＝漢字「寄り道」、彦根＝ひらがな「よりみち」。12/18 天野様に確認中）
-    分けると決まったら niihamaName を '寄り道' に、officeLogo.niihama に寄り道ロゴ（透過PNG）を入れる */
+
  niihamaName:'寄り道',
  officeLogo:{niihama:'',hikone:''},
- /* 「飲食店の仕込み」を載せるか（チラシにないため 12/18 天野様に確認中。外すなら false） */
+
  showPrep:true,
  hours:'平日 9:00〜17:00',
- formEndpoint:'send.php', // お問い合わせの送信先（さくらのサーバーに置くPHP。通知先メールは send.php 側で設定）
- sns:[ // url が空のものは「準備中」と表示（リンクにしない）
+ formEndpoint:'send.php',
+ sns:[
   {name:'Instagram',label:'@yorimichi_japan2026',url:'https://www.instagram.com/yorimichi_japan2026/'},
   {name:'Facebook',label:'',url:''},
   {name:'TikTok',label:'',url:''},
   {name:'LINE',label:'',url:''}],
- /* 昼食の書き方：案1（本文に自然に入れる）を仮で掲載中。お客様が案2・案3を選んだらこの2つを差し替える */
+
  lunchText:'送迎があり、お昼ごはんも事業所でご用意しています。利用者さまのご負担がないように運営していますので、安心してお越しください。',
- /* お昼ごはんの写真（ゆう君のイメージ写真4種：bento=お弁当 teishoku=手作りの定食 together=みんなで食べる serving=配膳）。お昼の形が決まったら合うものに差し替え */
+
  lunchImgs:{niihama:['images/lunch/bento.jpg'],hikone:['images/lunch/teishoku.jpg','images/lunch/together.jpg','images/lunch/serving.jpg']},
  lunchFaq:['昼食代はかかりますか？','利用者さまにご負担がないよう、事業所でお昼ごはんをご用意しています。くわしくは見学・ご相談のときにご説明します。']
 };
 </script>
 <script>
 {
-const T='<span class="kari">確認中</span>';
 const telA=k=>`<a href="tel:${SITE.tel[k].replace(/-/g,'')}">${SITE.tel[k]}</a>`;
 const offices=[
 {id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',pin:'33.966313,133.277313',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
@@ -415,8 +404,8 @@ document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="car
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
-const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['営業日','月〜土曜日（日曜日・祝日はお休み）'],['作業内容','動画編集、ECサイト運営、封入作業、清掃など<span class="kari">予定</span>'],['送迎','あり'],['昼食','事業所でご用意しています']];
-/* 作業内容。写真は images/works/（ゆう君が作ったイメージ写真。実際の写真が届いたら差し替え） */
+const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['営業日','月〜土曜日（日曜日・祝日はお休み）'],['作業内容','動画編集、ECサイト運営、封入作業、清掃など（予定）'],['送迎','あり'],['昼食','事業所でご用意しています']];
+
 const KARI_IMG='イメージ写真';
 const works=[
  {name:'動画編集',tag:'クリエイティブ',short:'動画の企画・編集や、SNS向けコンテンツの制作などを行います。',
@@ -441,31 +430,30 @@ const works=[
   imgs:['images/works/prep1.jpg','images/works/prep2.jpg','images/works/prep3.jpg']}];
 const day=[['9:30','通所・朝の会'],['10:00','午前の作業'],['12:00','お昼ごはん・休憩'],['13:00','午後の作業'],['15:30','終わりの会'],['16:00','帰宅（送迎）']];
 const other=o=>offices.find(x=>x.id!==o.id);
-const note=o=>`<div class="lay-note"><b>ご提案：ページの作り方 パターン${o.layout.toUpperCase()}</b>　${o.layout==='a'?'写真を横にめくって見る、すっきりした作り方です。':'作業ごとに大きな写真と説明を並べた、長めでじっくり読める作り方です。'}もう一方は<a href="#${other(o).id}">${other(o).short}のページ（パターン${other(o).layout.toUpperCase()}）</a>でご覧いただけます。どちらかにそろえることも、事業所ごとに分けることもできます。</div>`;
 const figs=(w,cls)=>w.imgs.map((src,i)=>`<${cls==='strip'?'figure':'div class="imgf"'}><img src="${src}" alt="${w.name}の様子（イメージ写真${i+1}）" loading="lazy"><span class="cap">${KARI_IMG}</span></${cls==='strip'?'figure':'div'}>`).join('');
-const dayHtml=`<h2>1日の流れ <span class="kari">例</span></h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。実際の時間割が決まり次第差し替えます。</p>`;
+const dayHtml=`<h2>1日の流れ（例）</h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。</p>`;
 const lunchPics=o=>{const L=SITE.lunchImgs[o.id]||[];if(!L.length)return '';const f=(src,i)=>`<div class="imgf${L.length===1?' wide':''}"${L.length===1?' style="margin-bottom:14px"':''}><img src="${src}" alt="よりみちのお昼ごはん（イメージ写真${i+1}）" loading="lazy"><span class="cap">イメージ写真</span></div>`;return L.length===1?f(L[0],0):`<div class="wb"><div class="pics">${L.map(f).join('')}</div></div>`};
-const lunchNote='<p style="font-size:14px;color:var(--sub);margin:8px 0 0">写真はイメージです。お弁当・手作りなど、お昼の形に合わせて差し替えます。<span class="kari">ご相談</span></p>';
-const layoutA=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub)">写真はイメージです。</p>
+const lunchNote='<p style="font-size:14px;color:var(--sub);margin:8px 0 0">写真はイメージです。</p>';
+const layoutA=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。</p><p style="font-size:14px;color:var(--sub)">写真はイメージです。</p>
 <div class="wa">${works.map(w=>`<div class="card"><div class="strip">${figs(w,'strip')}</div><div class="body"><span class="tag">${w.tag}</span><h3>${w.name}</h3><p style="margin:0 0 6px">${w.short}</p><p class="hint">写真は横にめくって見られます</p></div></div>`).join('')}</div></div></section>
-<section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card" style="align-self:start">${lunchPics(o)}<h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p>${lunchNote}</div></div></section>`;
-const layoutB=o=>`<section class="band pale"><div class="in">${note(o)}<h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。<span class="kari">予定</span></p><p style="font-size:14px;color:var(--sub);margin:0">写真はイメージです。</p></div></section>
-<section class="band"><div class="in wb">${works.map((w,i)=>`<div class="item"><div class="pics">${figs(w,'imgf')}</div><div><span class="no">WORK ${String(i+1).padStart(2,'0')}</span><span class="tag">${w.tag}</span><h3>${w.name}</h3><p>${w.long}<span class="kari">仮の文</span></p><b>身につくこと</b><ul>${w.skills.map(x=>`<li>${x}</li>`).join('')}</ul><p class="who">${w.who}</p></div></div>`).join('')}</div></section>
-<section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。<span class="kari">仮の文</span></p>${lunchPics(o)}${lunchNote}</div></div></section>
-<section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div><div><h2>スタッフより</h2><p class="tbd">事業所のスタッフからのひとことを掲載します。<span class="kari">仮</span></p></div></div></section>`;
+<section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card" style="align-self:start">${lunchPics(o)}<h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}</p>${lunchNote}</div></div></section>`;
+const layoutB=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。</p><p style="font-size:14px;color:var(--sub);margin:0">写真はイメージです。</p></div></section>
+<section class="band"><div class="in wb">${works.map((w,i)=>`<div class="item"><div class="pics">${figs(w,'imgf')}</div><div><span class="no">WORK ${String(i+1).padStart(2,'0')}</span><span class="tag">${w.tag}</span><h3>${w.name}</h3><p>${w.long}</p><b>身につくこと</b><ul>${w.skills.map(x=>`<li>${x}</li>`).join('')}</ul><p class="who">${w.who}</p></div></div>`).join('')}</div></section>
+<section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}</p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。</p>${lunchPics(o)}${lunchNote}</div></div></section>
+<section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div></div></section>`;
 if(!SITE.showPrep)works.splice(works.findIndex(w=>w.name.includes('仕込み')),1);
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div>${SITE.officeLogo[o.id]?`<img src="${SITE.officeLogo[o.id]}" alt="${o.short}のロゴ" style="height:110px;width:auto;display:block;margin:4px 0 8px">`:''}<h1>${o.short}</h1><p>${o.pref}・2027年2月1日 開所予定</p></div></div>
-<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div>${o.layout==='a'?`<p>${SITE.lunchText}<span class="kari">昼食の書き方：案1</span></p>`:''}<p class="tbd" style="font-size:15px">事業所の雰囲気や、スタッフからのひとことを掲載します。<span class="kari">仮</span></p></div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
+<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div>${o.layout==='a'?`<p>${SITE.lunchText}</p>`:''}</div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
 ${o.layout==='b'?layoutB(o):layoutA(o)}
-<section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><p class="tbd">最寄り駅・バス停、駐車場の有無は確認中です。<span class="kari">確認中</span></p><a class="btn" href="${map(o.mapQ)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(o.pin||o.mapQ)}&t=m&z=17&hl=ja&iwloc=near&output=embed" title="${o.short}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>`;
+<section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><a class="btn" href="${map(o.mapQ)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(o.pin||o.mapQ)}&t=m&z=17&hl=ja&iwloc=near&output=embed" title="${o.short}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
-document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['名前の由来','「あなたの隣人を自分自身のように愛しなさい」という言葉から、「隣人」と名づけました。'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['設立',T],['事業内容','就労継続支援B型事業所の運営'],['事業所',''+SITE.niihamaName+' 新居浜（愛媛県新居浜市）<br>よりみち 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
-const steps=[['お問い合わせ','お電話またはフォームからご連絡ください。ご本人・ご家族・支援者の方、どなたからでも大丈夫です。'],['見学・体験','事業所の雰囲気を実際に見ていただけます。体験利用の可否は確認中です。'],['受給者証の申請','お住まいの市町村の窓口で、障害福祉サービス受給者証を申請します。手続きの進め方をご案内します。'],['ご契約','サービス内容をご説明し、納得いただいたうえで契約します。'],['利用開始','通う日数や時間を相談しながら、無理のないペースでスタートします。']];
+document.getElementById('corp').innerHTML=[['法人名','合同会社隣人'],['名前の由来','「あなたの隣人を自分自身のように愛しなさい」という言葉から、「隣人」と名づけました。'],['所在地','愛媛県新居浜市宮西町5番80号'],['電話番号','050-1794-0745'],['事業内容','就労継続支援B型事業所の運営'],['事業所',''+SITE.niihamaName+' 新居浜（愛媛県新居浜市）<br>よりみち 彦根（滋賀県彦根市）']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+const steps=[['お問い合わせ','お電話またはフォームからご連絡ください。ご本人・ご家族・支援者の方、どなたからでも大丈夫です。'],['見学・体験','事業所の雰囲気を実際に見ていただけます。体験利用については、お問い合わせください。'],['受給者証の申請','お住まいの市町村の窓口で、障害福祉サービス受給者証を申請します。手続きの進め方をご案内します。'],['ご契約','サービス内容をご説明し、納得いただいたうえで契約します。'],['利用開始','通う日数や時間を相談しながら、無理のないペースでスタートします。']];
 const stepHtml=(s,short)=>s.map((x,i)=>`<li><span class="num">${i+1}</span><div><h3>${x[0]}</h3>${short?'':`<p style="margin:0">${x[1]}</p>`}</div></li>`).join('');
 document.getElementById('steps').innerHTML=stepHtml(steps,false);
 document.getElementById('miniSteps').innerHTML=stepHtml(steps,true);
 const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集、ECサイト運営（出品・商品管理・データ入力）、封入作業（封入・仕分け・発送準備）、清掃（事業所・施設内外）などを予定しています（今後変更になる場合があります）。',0],['1日どのくらいから通えますか？','1日30分からで大丈夫です。通う日数や時間は、体調に合わせてご相談ください。',0],['送迎はありますか？','はい、送迎があります。送迎の範囲などは、見学・ご相談のときにご説明します。',0],[SITE.lunchFaq[0],SITE.lunchFaq[1],0],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
-document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}${q[2]?'<span class="kari">仮</span>':''}</summary><p>${q[1]}</p></details>`).join('');
+document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 document.querySelectorAll('[data-tel]').forEach(a=>{const k=a.dataset.tel;a.href='tel:'+SITE.tel[k].replace(/-/g,'');a.textContent=SITE.tel[k]});
 document.querySelectorAll('[data-tel-text]').forEach(e=>e.textContent=SITE.tel[e.dataset.telText]);
 document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+SITE.mail;a.textContent=SITE.mail});
@@ -487,7 +475,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const miss=[];if(!val('f-who'
 cfList.innerHTML=[['ご相談者さま',val('f-who')],['ご希望の事業所',checked('office[]')],['ご用件',checked('purpose[]')||'（なし）'],['お名前',val('f-name')],['お電話番号',val('f-tel')||'（なし）'],['メールアドレス',val('f-mail')],['ご質問・ご希望の日時など',val('f-msg')||'（なし）']].map(r=>`<dt>${r[0]}</dt><dd style="white-space:pre-wrap">${esc(r[1])}</dd>`).join('');cfErr.textContent='';view('confirm')});
 document.getElementById('cf-back').addEventListener('click',()=>view('form'));
 cfSend.addEventListener('click',async()=>{
- /* 確認用ページ（github.io）では送らない。本番（さくら）では send.php に送る */
+
  if(!SITE.formEndpoint||location.hostname.endsWith('github.io')||location.protocol==='file:'){document.getElementById('sent-title').textContent='確認用ページのため、実際には送信されません。';document.getElementById('sent-body').textContent='本番のサイトでは、このあと受付完了の画面になり、事業所と、ご入力いただいたメールアドレスの両方にお知らせのメールが届きます。';view('sent');return}
  cfSend.disabled=true;cfErr.textContent='';
  try{const r=await fetch(SITE.formEndpoint,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'送信できませんでした');f.reset();view('sent')}
