@@ -397,14 +397,14 @@ const SITE={
 {
 const telA=k=>`<a href="tel:${SITE.tel[k].replace(/-/g,'')}">${SITE.tel[k]}</a>`;
 const offices=[
-{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',pin:'33.966313,133.277313',tel:'niihama',photo:'外観・室内の写真<br>（ハウスクリーニング後、来年以降に撮影予定）',layout:'a',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
-{id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'〒522-0056 滋賀県彦根市開出今町1733-5 リバノースビルⅢ 108号室',mapQ:'滋賀県彦根市開出今町1733-5',tel:'hikone',photo:'外観・室内の写真<br>（内装工事・ハウスクリーニング後、来年以降に撮影予定）',layout:'b',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
+{id:'niihama',short:SITE.niihamaName+' 新居浜',full:'就労継続支援B型事業所 '+SITE.niihamaName+' 新居浜',pref:'愛媛県新居浜市',addr:'〒792-0017 愛媛県新居浜市若水町1丁目9番19号',mapQ:'〒792-0017 愛媛県新居浜市若水町1丁目9-19',pin:'33.966313,133.277313',tel:'niihama',layout:'a',img:'images/niihama.jpg',alt:'明るい作業室（イメージ写真）'},
+{id:'hikone',short:'よりみち 彦根',full:'就労継続支援B型事業所 よりみち 彦根',pref:'滋賀県彦根市',addr:'〒522-0056 滋賀県彦根市開出今町1733-5 リバノースビルⅢ 108号室',mapQ:'滋賀県彦根市開出今町1733-5',tel:'hikone',layout:'b',img:'images/hikone.jpg',alt:'明るい休憩スペース（イメージ写真）'}];
 const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/^〒\S+\s/,''));
-document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（実際の写真に差し替え予定）</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
+document.getElementById('officeCards').innerHTML=offices.map(o=>`<div class="card office">${`<div class="imgf wide"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真</span></div>`}<div><div class="pref">${o.pref}</div><h3 class="oname">${o.short}</h3><p style="margin:0;font-size:15px">${o.addr}</p></div><div class="row"><a class="btn" href="#${o.id}">${o.short}を見る</a></div></div>`).join('');
 const feats=[['自分のペースで','体調や気持ちに合わせて、無理なく通える働き方を一緒に考えます。'],['「できた」を積み重ねる','日々の作業を通じて、「自分にもできることがある」と感じられる機会をつくります。'],['次の一歩へ','小さな自信の積み重ねが、将来への希望や次の一歩につながるよう支えます。']];
 const fh=feats.map(x=>`<div class="card feat"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('');
 document.getElementById('feats').innerHTML=fh;document.getElementById('feats2').innerHTML=fh;
-const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['営業日','月〜土曜日（日曜日・祝日はお休み）'],['作業内容','動画編集、ECサイト運営、封入作業、清掃など（予定）'],['送迎','あり'],['昼食','事業所でご用意しています']];
+const rows=o=>[['事業所名',o.full],['開所','2027年2月1日 予定'],['所在地',o.addr],['電話番号',telA(o.tel)],['電話受付',SITE.hours],['定員','20名'],['利用時間','9:30〜16:00'],['営業日','月〜土曜日（日曜日・祝日はお休み）'],['作業内容','動画編集、ECサイト運営、封入作業、清掃など'],['送迎','あり'],['昼食','事業所でご用意しています']];
 
 const KARI_IMG='イメージ写真';
 const works=[
@@ -443,7 +443,7 @@ const layoutB=o=>`<section class="band pale"><div class="in"><h2>作業内容</h
 <section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div></div></section>`;
 if(!SITE.showPrep)works.splice(works.findIndex(w=>w.name.includes('仕込み')),1);
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div>${SITE.officeLogo[o.id]?`<img src="${SITE.officeLogo[o.id]}" alt="${o.short}のロゴ" style="height:110px;width:auto;display:block;margin:4px 0 8px">`:''}<h1>${o.short}</h1><p>${o.pref}・2027年2月1日 開所予定</p></div></div>
-<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真（${o.photo.replace(/<br>/g,'').replace('外観・室内の写真（','実際の写真は').replace(/）$/,'')}）</span></div>${o.layout==='a'?`<p>${SITE.lunchText}</p>`:''}</div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
+<section class="band"><div class="in g2" style="align-items:start"><div class="office"><div class="imgf"><img src="${o.img}" alt="${o.alt}" loading="lazy"><span class="cap">イメージ写真</span></div>${o.layout==='a'?`<p>${SITE.lunchText}</p>`:''}</div><div class="card"><h3>基本情報</h3><dl class="info">${rows(o).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>
 ${o.layout==='b'?layoutB(o):layoutA(o)}
 <section class="band"><div class="in g2" style="align-items:center"><div><h2>アクセス</h2><p class="lead">${o.addr}</p><a class="btn" href="${map(o.mapQ)}" target="_blank" rel="noopener">Googleマップで開く</a></div><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(o.pin||o.mapQ)}&t=m&z=17&hl=ja&iwloc=near&output=embed" title="${o.short}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>`;
 offices.forEach(o=>{document.getElementById('p-'+o.id).innerHTML=officePage(o)});
@@ -452,7 +452,7 @@ const steps=[['お問い合わせ','お電話またはフォームからご連�
 const stepHtml=(s,short)=>s.map((x,i)=>`<li><span class="num">${i+1}</span><div><h3>${x[0]}</h3>${short?'':`<p style="margin:0">${x[1]}</p>`}</div></li>`).join('');
 document.getElementById('steps').innerHTML=stepHtml(steps,false);
 document.getElementById('miniSteps').innerHTML=stepHtml(steps,true);
-const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集、ECサイト運営（出品・商品管理・データ入力）、封入作業（封入・仕分け・発送準備）、清掃（事業所・施設内外）などを予定しています（今後変更になる場合があります）。',0],['1日どのくらいから通えますか？','1日30分からで大丈夫です。通う日数や時間は、体調に合わせてご相談ください。',0],['送迎はありますか？','はい、送迎があります。送迎の範囲などは、見学・ご相談のときにご説明します。',0],[SITE.lunchFaq[0],SITE.lunchFaq[1],0],['工賃はどのくらいですか？','開所前のため、確定後に掲載します。実績のない金額は掲載しません。',1]];
+const faq=[['利用料はかかりますか？','前年の世帯所得に応じて、ひと月あたりの負担上限額が決まります。詳しくはお住まいの市町村の窓口、または事業所にお尋ねください。',0],['受給者証を持っていなくても相談できますか？','はい、ご相談いただけます。申請の流れもご説明します。',0],['どんな作業をしますか？','動画編集、ECサイト運営（出品・商品管理・データ入力）、封入作業（封入・仕分け・発送準備）、清掃（事業所・施設内外）などを予定しています（今後変更になる場合があります）。',0],['1日どのくらいから通えますか？','1日30分からで大丈夫です。通う日数や時間は、体調に合わせてご相談ください。',0],['送迎はありますか？','はい、送迎があります。送迎の範囲などは、見学・ご相談のときにご説明します。',0],[SITE.lunchFaq[0],SITE.lunchFaq[1],0]];
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 document.querySelectorAll('[data-tel]').forEach(a=>{const k=a.dataset.tel;a.href='tel:'+SITE.tel[k].replace(/-/g,'');a.textContent=SITE.tel[k]});
 document.querySelectorAll('[data-tel-text]').forEach(e=>e.textContent=SITE.tel[e.dataset.telText]);
@@ -460,7 +460,7 @@ document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+SITE.mail;
 document.querySelectorAll('[data-mail-text]').forEach(e=>e.textContent=SITE.mail);
 document.querySelectorAll('[data-nname]').forEach(e=>e.textContent=SITE.niihamaName);
 document.querySelectorAll('[data-hours]').forEach(e=>e.textContent=SITE.hours);
-document.getElementById('sns').innerHTML=SITE.sns.map(x=>x.url?`<li><a href="${x.url}" target="_blank" rel="noopener">${x.name}${x.label?`（${x.label}）`:''}</a></li>`:`<li style="color:#b9ad9f">${x.name}（準備中）</li>`).join('');
+document.getElementById('sns').innerHTML=SITE.sns.filter(x=>x.url).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.name}${x.label?`（${x.label}）`:''}</a></li>`).join('');
 const pages=['home','about','niihama','hikone','contact','privacy'];
 const mb=document.querySelector('.menu-btn'),nv=document.getElementById('nav');const setMenu=o=>{nv.classList.toggle('is-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')};mb.addEventListener('click',()=>setMenu(!nv.classList.contains('is-open')));document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const show=()=>{setMenu(false);const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
