@@ -102,7 +102,7 @@ header{position:sticky}
 .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;background:var(--sunpale);scrollbar-width:thin}
 .strip figure{margin:0;flex:0 0 82%;scroll-snap-align:start;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
 .strip img{width:100%;height:100%;object-fit:cover;display:block}
-.strip .cap{font-size:11px;right:8px;bottom:8px}
+.strip .cap{right:7px;bottom:5px}
 .wa .body{padding:16px 20px 20px}
 .wa .tag,.wb .tag{display:inline-block;font:700 12px/1 "Noto Sans JP",sans-serif;color:var(--pur);background:var(--sunpale);border:1.5px solid var(--sun);border-radius:999px;padding:5px 10px;margin-bottom:8px}
 .wa .hint{font-size:13px;color:var(--sub);margin:0 0 4px}
@@ -160,7 +160,8 @@ header{position:sticky}
 .hero .dots i{background:rgba(90,58,30,.2)}
 .hero .dots i.on::after{background:#ff8a1f}
 @media(max-width:860px){.hero .veil{background:linear-gradient(0deg,rgba(255,250,238,.92),rgba(255,247,228,.75) 48%,rgba(255,247,228,0) 72%)}.hero .shade{background:linear-gradient(0deg,rgba(255,236,190,.35),transparent 60%)}}
-.cap{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#5b5260;font-size:12px;border-radius:999px;padding:3px 10px}
+.cap{position:absolute;right:8px;bottom:6px;color:rgba(255,255,255,.9);font-size:10px;line-height:1.2;font-weight:400;letter-spacing:.02em;text-shadow:0 0 3px rgba(40,25,10,.55)}
+@media(max-width:760px){.hero .cap{color:rgba(74,50,30,.7);text-shadow:none}}
 .imgf{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f4efe6}
 .imgf img{display:block;width:100%;height:100%;object-fit:cover}
 .imgf.wide{aspect-ratio:16/9}
@@ -433,13 +434,12 @@ const other=o=>offices.find(x=>x.id!==o.id);
 const figs=(w,cls)=>w.imgs.map((src,i)=>`<${cls==='strip'?'figure':'div class="imgf"'}><img src="${src}" alt="${w.name}の様子（イメージ写真${i+1}）" loading="lazy"><span class="cap">${KARI_IMG}</span></${cls==='strip'?'figure':'div'}>`).join('');
 const dayHtml=`<h2>1日の流れ（例）</h2><ol class="day">${day.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol><p style="font-size:14px;color:var(--sub);margin-top:10px">利用時間（9:30〜16:00）に合わせた例です。</p>`;
 const lunchPics=o=>{const L=SITE.lunchImgs[o.id]||[];if(!L.length)return '';const f=(src,i)=>`<div class="imgf${L.length===1?' wide':''}"${L.length===1?' style="margin-bottom:14px"':''}><img src="${src}" alt="よりみちのお昼ごはん（イメージ写真${i+1}）" loading="lazy"><span class="cap">イメージ写真</span></div>`;return L.length===1?f(L[0],0):`<div class="wb"><div class="pics">${L.map(f).join('')}</div></div>`};
-const lunchNote='<p style="font-size:14px;color:var(--sub);margin:8px 0 0">写真はイメージです。</p>';
-const layoutA=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。</p><p style="font-size:14px;color:var(--sub)">写真はイメージです。</p>
+const layoutA=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead">現在予定している作業です。今後変更になる場合があります。</p>
 <div class="wa">${works.map(w=>`<div class="card"><div class="strip">${figs(w,'strip')}</div><div class="body"><span class="tag">${w.tag}</span><h3>${w.name}</h3><p style="margin:0 0 6px">${w.short}</p><p class="hint">写真は横にめくって見られます</p></div></div>`).join('')}</div></div></section>
-<section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card" style="align-self:start">${lunchPics(o)}<h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}</p>${lunchNote}</div></div></section>`;
-const layoutB=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。</p><p style="font-size:14px;color:var(--sub);margin:0">写真はイメージです。</p></div></section>
+<section class="band"><div class="in g2"><div>${dayHtml}</div><div class="card" style="align-self:start">${lunchPics(o)}<h3>お昼ごはん・送迎</h3><p style="margin:0">${SITE.lunchText}</p></div></div></section>`;
+const layoutB=o=>`<section class="band pale"><div class="in"><h2>作業内容</h2><p class="lead" style="max-width:44em">よりみちでは、パソコンを使う作業から、手を動かす作業、事業所の外での作業まで、いろいろな仕事を用意する予定です。体調や得意なことに合わせて、スタッフと相談しながら選べます。</p></div></section>
 <section class="band"><div class="in wb">${works.map((w,i)=>`<div class="item"><div class="pics">${figs(w,'imgf')}</div><div><span class="no">WORK ${String(i+1).padStart(2,'0')}</span><span class="tag">${w.tag}</span><h3>${w.name}</h3><p>${w.long}</p><b>身につくこと</b><ul>${w.skills.map(x=>`<li>${x}</li>`).join('')}</ul><p class="who">${w.who}</p></div></div>`).join('')}</div></section>
-<section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}</p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。</p>${lunchPics(o)}${lunchNote}</div></div></section>
+<section class="band pale"><div class="in g2"><div>${dayHtml}</div><div><h2>お昼ごはん</h2><p class="lead">${SITE.lunchText}</p><p>みんなでテーブルを囲む時間も、よりみちの大切なひとときです。</p>${lunchPics(o)}</div></div></section>
 <section class="band"><div class="in g2"><div><h2>送迎について</h2><p class="lead">ご自宅と事業所の間の送迎を行います。送迎の範囲や時間は、見学・ご相談のときにご説明します。</p></div></div></section>`;
 if(!SITE.showPrep)works.splice(works.findIndex(w=>w.name.includes('仕込み')),1);
 const officePage=o=>`<div class="band ph-title"><div class="in"><div class="crumb">ホーム ／ ${o.short}</div>${SITE.officeLogo[o.id]?`<img src="${SITE.officeLogo[o.id]}" alt="${o.short}のロゴ" style="height:110px;width:auto;display:block;margin:4px 0 8px">`:''}<h1>${o.short}</h1><p>${o.pref}・2027年2月1日 開所予定</p></div></div>
